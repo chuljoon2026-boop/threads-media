@@ -101,8 +101,8 @@ body { font-family: var(--sans); font-size: 14px; line-height: 1.45; }
 .mini-label input { width: 34px; border: 0; border-bottom: 1px dashed var(--muted); background: transparent; color: inherit; font: inherit; text-align: center; }
 .mini b { font-family: var(--mono); font-size: 16px; }
 .pro-only { position: relative; }
-.pro-only.locked b { filter: blur(4px); user-select: none; }
-.pro-only.locked b::after { content: "Pro"; font-size: 9px; font-weight: 700; color: var(--accent); margin-left: 6px; filter: none; }
+.pro-only.locked > b { filter: blur(4px); user-select: none; }
+.pro-only.locked > b::after { content: "Pro"; font-size: 9px; font-weight: 700; color: var(--accent); margin-left: 6px; filter: none; }
 .pro-only .mini-label b { font-family: var(--mono); font-size: 11px; }
 
 .rates { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card); margin-bottom: 12px; }
