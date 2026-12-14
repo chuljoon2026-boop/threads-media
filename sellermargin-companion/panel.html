@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SellerMargin Companion — panel preview</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<style>
+  .demo-banner{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;justify-content:space-between;
+    background:#0b1220;color:#f8fafc;font-size:12px;padding:9px 14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .demo-banner a{color:#4ade80;text-decoration:none;font-weight:700}
+  .demo-banner span{opacity:.72}
+</style>
+<div class="demo-banner">
+  <span>Panel preview · this is the extension's own panel, running on the web</span>
+  <a href="./">Back to the extension page</a>
+</div>
+
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="#0b1220"/><path d="M8 22l5-6 4 3 7-8" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="2" fill="#4ade80"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>SellerMargin</strong>
+        <span class="sub">Companion</span>
+      </div>
+    </div>
+    <span id="planBadge" class="badge free">Free</span>
+  </header>
+
+  <div class="chips" id="marketChips" role="tablist" aria-label="Marketplace"></div>
+
+  <section class="price-block">
+    <label class="field big">
+      <span class="label">Price the buyer pays</span>
+      <span class="money-input">
+        <span class="cur" id="curSymbol">$</span>
+        <input id="price" type="number" inputmode="decimal" step="0.01" min="0" value="29.99" aria-label="Price">
+      </span>
+    </label>
+    <p class="hint" id="priceHint">Read from the page when you open this on a listing.</p>
+  </section>
+
+  <section class="grid">
+    <label class="field">
+      <span class="label">Shipping charged</span>
+      <span class="money-input sm"><span class="cur sm" data-cur>$</span><input id="shipping" type="number" inputmode="decimal" step="0.01" min="0" value="0"></span>
+    </label>
+    <label class="field">
+      <span class="label">Item cost (COGS)</span>
+      <span class="money-input sm"><span class="cur sm" data-cur>$</span><input id="cogs" type="number" inputmode="decimal" step="0.01" min="0" value="8"></span>
+    </label>
+    <label class="field">
+      <span class="label">Ship / fulfilment</span>
+      <span class="money-input sm"><span class="cur sm" data-cur>$</span><input id="shipcost" type="number" inputmode="decimal" step="0.01" min="0" value="4"></span>
+    </label>
+    <label class="field">
+      <span class="label" id="adLabel">Ad / affiliate %</span>
+      <span class="pct-input"><input id="adpct" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="0"><span>%</span></span>
+    </label>
+  </section>
+
+  <section class="result" id="resultCard">
+    <div class="result-head">
+      <span class="result-label">You keep</span>
+      <span class="result-pct" id="marginPct">—</span>
+    </div>
+    <div class="result-big" id="netProfit">—</div>
+    <div class="result-sub" id="resultSub">—</div>
+    <div class="bar" aria-hidden="true"><span id="barProfit"></span></div>
+  </section>
+
+  <section class="rows">
+    <div class="row"><span>Marketplace fee <em id="feeRate"></em></span><b id="feeAmount">—</b></div>
+    <div class="row"><span>Payment fee <em id="payRate"></em></span><b id="payAmount">—</b></div>
+    <div class="row" id="adRow"><span>Ad / affiliate <em id="adRate"></em></span><b id="adAmount">—</b></div>
+    <div class="row"><span>Item + shipping cost</span><b id="costAmount">—</b></div>
+    <div class="row total"><span>Total fees</span><b id="totalFees">—</b></div>
+  </section>
+
+  <section class="mini">
+    <div>
+      <span class="mini-label">Break-even price</span>
+      <b id="breakEven">—</b>
+    </div>
+    <div class="pro-only" id="targetBox">
+      <span class="mini-label">List at, for <input id="targetMargin" type="number" step="1" min="1" max="90" value="30" aria-label="Target margin">% margin</span>
+      <b id="targetPrice">—</b>
+    </div>
+  </section>
+
+  <details class="rates">
+    <summary>Rates <span id="ratesVersion"></span></summary>
+    <div class="grid rates-grid">
+      <label class="field">
+        <span class="label">Commission %</span>
+        <span class="pct-input"><input id="feepct" type="number" step="0.1" min="0" max="100"><span>%</span></span>
+      </label>
+      <label class="field">
+        <span class="label">Payment %</span>
+        <span class="pct-input"><input id="paypct" type="number" step="0.1" min="0" max="100"><span>%</span></span>
+      </label>
+      <label class="field">
+        <span class="label">Currency</span>
+        <select id="currency">
+          <option value="USD">USD $</option>
+          <option value="KRW">KRW ₩</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="AUD">AUD A$</option>
+          <option value="CAD">CAD C$</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="label">In-page pill</span>
+        <span class="switch"><input id="showPill" type="checkbox" checked><span>Show on listings</span></span>
+      </label>
+    </div>
+    <p class="note" id="mpNote"></p>
+  </details>
+
+  <section class="actions">
+    <button id="copyBtn" class="btn ghost" type="button">Copy summary</button>
+    <button id="csvBtn" class="btn ghost pro-gate" type="button">CSV</button>
+    <button id="saveBtn" class="btn ghost pro-gate" type="button">Save preset</button>
+  </section>
+
+  <section class="presets" id="presetBox" hidden>
+    <h2>Saved presets</h2>
+    <ul id="presetList"></ul>
+  </section>
+
+  <section class="pro-card" id="proCard">
+    <div class="pro-head">
+      <strong>SellerMargin Pro</strong>
+      <span>$19 once</span>
+    </div>
+    <p>Target-margin pricing, saved cost presets, bulk scan of a listing page and CSV export. One payment, no subscription.</p>
+    <button id="upgradeBtn" class="btn primary" type="button">Get Pro — $19 once</button>
+    <details class="licence">
+      <summary>I have a licence key</summary>
+      <div class="licence-row">
+        <input id="licenceKey" type="text" placeholder="Gumroad licence key" autocomplete="off" spellcheck="false">
+        <button id="activateBtn" class="btn ghost" type="button">Activate</button>
+      </div>
+      <p class="note" id="licenceMsg"></p>
+    </details>
+  </section>
+
+  <section class="pro-active" id="proActiveBox" hidden>
+    <div class="pro-head"><strong>Pro is active</strong><span id="proKeyMask"></span></div>
+    <button id="recheckBtn" class="btn ghost" type="button">Re-check licence</button>
+  </section>
+
+  <footer class="foot">
+    <a id="webLink" href="#" target="_blank" rel="noopener">Free web calculator</a>
+    <a id="privacyLink" href="#" target="_blank" rel="noopener">Privacy</a>
+    <span id="footVersion">v1.0.0</span>
+  </footer>
+</div>
+
+<script src="fees.js"></script>
+<script src="pro.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

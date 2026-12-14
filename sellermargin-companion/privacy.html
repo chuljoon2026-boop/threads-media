@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — SellerMargin Companion</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://chuljoon2026-boop.github.io/threads-media/sellermargin-companion/privacy.html">
+<style>
+:root{--paper:#f7f7f4;--ink:#101418;--muted:#5f6773;--line:#e4e4de;--card:#fff;--accent:#15803d;--sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0b0f17;--ink:#eef2f6;--muted:#93a0b1;--line:#242c38;--card:#141a24;--accent:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 70px}
+a{color:var(--accent)}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 6px}
+h2{font-size:18px;margin:30px 0 8px;letter-spacing:-.01em}
+p,li{font-size:14.5px;color:var(--ink)}
+.muted{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← SellerMargin Companion</a>
+<h1>Privacy</h1>
+<p class="muted">Last updated 14 December 2026. This covers the SellerMargin Companion Chrome extension and this website.</p>
+
+<h2>The short version</h2>
+<p>The extension calculates everything in your browser. It does not have a server, it does not send your listings or your numbers anywhere, and there is no analytics or tracking code in it. The only time it contacts a network is when you activate or re-check a Pro licence key, and then the only thing sent is that key and the product it belongs to, to Gumroad, the store that issued it.</p>
+
+<h2>What the extension can see</h2>
+<table>
+  <tr><th>Data</th><th>What happens</th></tr>
+  <tr><td>The price shown on the listing page you have open</td><td>Read from the page to fill the panel. Never stored outside your browser and never transmitted.</td></tr>
+  <tr><td>Costs you type in (item cost, shipping, ad rate)</td><td>Stored in Chrome's local extension storage on your device so the panel remembers them.</td></tr>
+  <tr><td>Saved presets and your settings</td><td>Stored in Chrome's local extension storage on your device.</td></tr>
+  <tr><td>Pro licence key</td><td>Sent to Gumroad's licence API when you activate or when Pro re-checks (at most once every 14 days) to confirm the purchase is valid and not refunded. The response is stored locally.</td></tr>
+  <tr><td>Your browsing history, shop data, orders, messages, cookies</td><td>Not accessed. The extension has no permission for browsing history, cookies, web requests or account data.</td></tr>
+</table>
+
+<h2>Permissions and why they exist</h2>
+<ul>
+  <li><b>storage</b>: remember your costs, settings and licence state on your device.</li>
+  <li><b>contextMenus</b>: the right-click "Check profit with SellerMargin" item for a price you select anywhere.</li>
+  <li><b>sidePanel</b>: the calculator panel that stays open beside the page.</li>
+  <li><b>downloads</b>: save a CSV when you export one.</li>
+  <li><b>Host access to Etsy, eBay, Amazon, Shopify, TikTok Shop, Naver Smart Store, Coupang and pages with /products/</b>: show the profit pill on those listing pages. The script reads the price element and draws its own overlay; it does not modify the page's own content or submit anything.</li>
+  <li><b>api.gumroad.com</b>: verify a licence key you enter.</li>
+</ul>
+
+<h2>What is never done</h2>
+<ul>
+  <li>No account, no sign-up, no email required to use the free extension.</li>
+  <li>No analytics, telemetry, crash reporting or advertising SDKs.</li>
+  <li>No selling, renting or sharing of data with third parties. There is no data to share.</li>
+  <li>No remote code. Every line that runs ships inside the extension package.</li>
+</ul>
+
+<h2>Payments and Gumroad</h2>
+<p>Pro is sold through Gumroad, which acts as the merchant of record and handles your card details, tax and receipts under <a href="https://gumroad.com/privacy" target="_blank" rel="noopener">Gumroad's privacy policy</a>. This site and the extension never see your card details. The extension only ever learns whether a licence key is valid.</p>
+
+<h2>This website</h2>
+<p>The landing page is static files hosted on GitHub Pages. It sets no cookies and loads no third-party scripts, fonts or trackers. GitHub may log standard request information such as your IP address as part of serving the page, under <a href="https://docs.github.com/en/site-policy/privacy-policies" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
+
+<h2>Removing your data</h2>
+<p>Uninstalling the extension deletes its local storage with it. You can also clear it from the panel or by removing the extension. To remove a licence from a browser without uninstalling, open the panel and clear the licence.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the date at the top changes with it. Questions about privacy: <a href="mailto:chuljoon2026@gmail.com">chuljoon2026@gmail.com</a>.</p>
+</div>
+</body>
+</html>
