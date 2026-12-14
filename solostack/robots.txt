@@ -1,0 +1,8 @@
+# SoloStack robots.txt
+# NOTE: crawlers only read a robots.txt at the domain root
+# (https://chuljoon2026-boop.github.io/robots.txt). This file documents the
+# intended rules and the sitemap; see README for the root-level step.
+User-agent: *
+Allow: /
+
+Sitemap: https://chuljoon2026-boop.github.io/threads-media/solostack/sitemap.xml
