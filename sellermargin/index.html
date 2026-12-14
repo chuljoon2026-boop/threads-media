@@ -1001,13 +1001,12 @@
   // plus a one-line comparison of what the change did to the number on screen
   function choosePreset(key) {
     if (!PRESETS[key]) return;
+    if (key === state.plan) return;
     var wasCustom = isCustomFees();
-    if (key === state.plan && !wasCustom) { applyPreset(key); markPlan(); clearDelta(); return; }
     var before = { plan: state.plan, wasCustom: wasCustom, profit: LAST ? LAST.profit : 0, margin: LAST ? LAST.margin : 0 };
     applyPreset(key);
     markPlan();
-    if (key === before.plan && before.wasCustom) showStandardNote(before, PRESETS[key]);
-    else showDelta(before);
+    showDelta(before);
     pulse();
   }
   function showDelta(before) {
