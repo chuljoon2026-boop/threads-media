@@ -145,8 +145,10 @@ tbody td:first-child{font-weight:600;color:var(--ink)}
 .picks{margin:0 0 34px}
 .picks h2{font-size:20px;margin-bottom:14px}
 .picks-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.pick .pk{margin:0 0 6px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:750;color:var(--accent)}
-.pick h3{font-size:17px;margin-bottom:8px}
+.pick .pk{margin:0 0 9px;font-size:13px;font-weight:650;color:var(--accent)}
+.pick .pk a{text-decoration:none}
+.pick .pk a:hover{text-decoration:underline}
+.pick h3{font-size:16.5px;margin:0 0 4px}
 .pick p{margin:0;font-size:14.5px;color:var(--muted)}
 .pick h3 a{text-decoration:none}
 .pick h3 a:hover{text-decoration:underline}
