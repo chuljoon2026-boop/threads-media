@@ -313,6 +313,23 @@
   .price-note { font-size: 11.5px; opacity: .7; margin: 2px 0 12px; }
   .upsell .btn-accent { background: #4ade80; color: #06210f; width: 100%; }
   .upsell .guarantee { font-size: 10.5px; opacity: .55; margin-top: 8px; }
+  /* ---------- companion (chrome extension) ---------- */
+  .companion {
+    margin: 18px 0 6px; padding: 20px 22px;
+    border-radius: var(--radius); border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); gap: 16px 22px; align-items: center;
+  }
+  @media (max-width: 760px) { .companion { grid-template-columns: 1fr; padding: 18px; } }
+  .companion .kick { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .companion h3 { font-size: clamp(18px, 2.6vw, 22px); margin: 6px 0 7px; letter-spacing: -.02em; font-weight: 800; }
+  .companion p { margin: 0; font-size: 13.2px; color: var(--muted); max-width: 46em; line-height: 1.55; }
+  .companion-cta { text-align: right; }
+  @media (max-width: 760px) { .companion-cta { text-align: left; } }
+  .companion-cta .note { font-size: 10.5px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .companion-hint { font-size: 11.5px; color: var(--muted); margin: 0; padding: 0 20px 16px; line-height: 1.5; }
+  .companion-hint a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .companion-hint a:hover { text-decoration: underline; }
   /* ---------- article ---------- */
   .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 8px 0 34px; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
@@ -557,8 +574,22 @@
         <button class="btn btn-ghost btn-sm" id="csvBtn">Download CSV</button>
         <button class="btn btn-ghost btn-sm" id="resetBtn">Reset</button>
       </div>
+      <p class="companion-hint">Pricing a live listing? <a href="#companion">See the same numbers on the product page &rarr;</a></p>
     </div>
   </div>
+
+  <!-- ============ COMPANION (chrome extension) ============ -->
+  <section class="companion" id="companion">
+    <div>
+      <div class="kick">Chrome extension &middot; free</div>
+      <h3>Run this calculator on the listing page you already have open</h3>
+      <p>SellerMargin Companion shows the profit pill next to the price on Etsy, eBay, Amazon, Shopify storefronts, TikTok Shop, Naver Smart Store and Coupang: the same fee maths as this page, the line-by-line breakdown, the break-even price and the price that hits your target margin. Right-click any price to check it, and keep your cost presets saved.</p>
+    </div>
+    <div class="companion-cta">
+      <a class="btn btn-accent" href="https://chuljoon2026-boop.github.io/threads-media/sellermargin-companion/">Get it for Chrome &rarr;</a>
+      <div class="note">Free &middot; no account &middot; the maths runs in your browser</div>
+    </div>
+  </section>
 
   <!-- ============ UPSELL ============ -->
   <section class="upsell" id="kit">
