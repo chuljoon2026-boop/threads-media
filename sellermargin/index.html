@@ -250,6 +250,8 @@
   .profit-val.pos { color: var(--accent); }
   .profit-val.neg { color: var(--neg); }
   .profit-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .assume { font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-left: 9px; border-left: 2px solid var(--line); line-height: 1.45; }
+  .assume b { color: var(--ink); font-weight: 700; }
   .pill { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
   .pill.pos { background: var(--accent-soft); color: var(--accent); }
   .pill.neg { background: var(--neg-soft); color: var(--neg); }
@@ -468,6 +470,7 @@
         <div class="profit-label">Net profit per unit</div>
         <div class="profit-val pos" id="profitVal">$0.00</div>
         <div class="profit-sub"><span class="pill pos" id="marginPill">0% net margin</span> &nbsp;<span id="perOrderNote">per order after all fees</span></div>
+        <p class="assume" id="assume">Assumes the platform fees entered below.</p>
         <div class="bar" id="bar" aria-hidden="true">
           <i id="bCogs" style="background:var(--bar-cogs);width:0"></i><i id="bShip" style="background:var(--bar-ship);width:0"></i><i id="bFee" style="background:var(--bar-fee);width:0"></i><i id="bAd" style="background:var(--bar-ad);width:0"></i><i id="bProfit" style="background:var(--bar-profit);width:0"></i>
         </div>
@@ -665,6 +668,7 @@
   }
   function money0(v) { return money(v); }
   function pct(v) { return (isFinite(v) ? v.toFixed(1) : "—") + "%"; }
+  function pctNum(v) { var r = Math.round((isFinite(v) ? v : 0) * 10) / 10; return String(r); }
 
   function readInputs() {
     return {
@@ -721,6 +725,12 @@
     $("perOrderNote").textContent = i.units > 0
       ? "≈ " + money(m.profitAfterRefunds * i.units) + " per " + i.units + " orders"
       : "per order after all fees";
+
+    var pr = PRESETS[state.plan];
+    $("assume").innerHTML = "Assumes <b>" + pr.name + "</b> fees as entered: "
+      + pctNum(i.feePct) + "% platform" + (i.feeFix > 0 ? " + " + money(i.feeFix) : "")
+      + " + " + pctNum(i.payPct) + "% payment" + (i.payFix > 0 ? " + " + money(i.payFix) : "")
+      + ". If your category, country or plan differs, this number is wrong \u2014 check your own fee statement.";
 
     // stacked bar over gross (buyer pays)
     var denom = Math.max(m.gross, 0.0001);
