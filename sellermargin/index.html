@@ -727,9 +727,9 @@
       : "per order after all fees";
 
     var pr = PRESETS[state.plan];
-    $("assume").innerHTML = "Assumes <b>" + pr.name + "</b> fees as entered: "
-      + pctNum(i.feePct * 100) + "% platform" + (i.feeFix > 0 ? " + " + money(i.feeFix) : "")
-      + " + " + pctNum(i.payPct * 100) + "% payment" + (i.payFix > 0 ? " + " + money(i.payFix) : "")
+    $("assume").innerHTML = "Assumes <b>" + pr.name + "</b> fees as entered: platform "
+      + pctNum(i.feePct * 100) + "%" + (i.feeFix > 0 ? " + " + money(i.feeFix) : "")
+      + ", payment " + pctNum(i.payPct * 100) + "%" + (i.payFix > 0 ? " + " + money(i.payFix) : "")
       + ". If your category, country or plan differs, this number is wrong \u2014 check your own fee statement.";
 
     // stacked bar over gross (buyer pays)
