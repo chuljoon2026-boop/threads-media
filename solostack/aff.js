@@ -9,7 +9,7 @@ window.AFF = {
   freshbooks      : "",  /* FreshBooks */
   wave            : "",  /* Wave */
   zoho_invoice    : "",  /* Zoho Invoice */
-  shopify         : "",  /* Shopify */
+  shopify         : "https://shopify.pxf.io/GbLPd9",  /* Shopify */
   printful        : "",  /* Printful */
   printify        : "",  /* Printify */
   wise            : "",  /* Wise */
