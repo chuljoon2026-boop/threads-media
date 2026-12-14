@@ -256,6 +256,17 @@ table.p-items tr{break-inside:avoid}
   background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);
   border-radius:10px;padding:14px 16px;margin:18px 0;
 }
+/* ============ recommended tools (affiliate) ============ */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+@media (max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:7px}
+.tool h3{font-size:15px;margin:0;display:flex;align-items:center;gap:7px}
+.tool .best{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tool p{font-size:13px;margin:0;color:#475569;line-height:1.5}
+.tool .tool-link{margin-top:auto;display:inline-block;padding-top:4px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.tool .tool-link:hover{text-decoration:underline}
+.aff-badge{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+.disclosure{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.55}
 details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:9px}
 details.faq summary{cursor:pointer;font-weight:600;font-size:14px}
 details.faq p{margin:9px 0 0;font-size:13.5px}
@@ -658,6 +669,56 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   <h2>Built by InvoiceDesk</h2>
   <p>We build small, fast tools for people who work for themselves. The full system behind this page — pricing sheets, scope templates, payment reminder emails and a cash-flow tracker — is the Freelancer Client &amp; Invoice OS kit — <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">get it here for $19</a> (launch code LAUNCH40 takes $5 off).</p>
 </section>
+
+<!-- ================= RECOMMENDED TOOLS (affiliate) ================= -->
+<section class="content" id="tools">
+  <h2>Recommended tools for freelancers</h2>
+  <p>This page covers the invoice itself. These three cover what comes before and after it: the contract and proposal, the bookkeeping, and getting paid from another country. Each one has a free tier or a free trial, so you can test it with a single client before you pay for anything.</p>
+
+  <div class="tools">
+    <div class="tool">
+      <div class="best">Contracts &amp; proposals</div>
+      <h3>Bonsai <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Proposals, contracts, e-signatures and invoices in one place — the step before this invoice, for projects that start with a scope and a signature.</p>
+      <a class="tool-link" data-aff="bonsai" href="https://www.hellobonsai.com/" target="_blank" rel="noopener">Visit Bonsai &rarr;</a>
+    </div>
+    <div class="tool">
+      <div class="best">Accounting</div>
+      <h3>FreshBooks <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Bookkeeping, expense capture and tax-ready reports for service businesses. The step up from a spreadsheet once you have regular clients and deductions to track.</p>
+      <a class="tool-link" data-aff="freshbooks" href="https://www.freshbooks.com/" target="_blank" rel="noopener">Visit FreshBooks &rarr;</a>
+    </div>
+    <div class="tool">
+      <div class="best">Cross-border payments</div>
+      <h3>Wise <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Multi-currency accounts and transfers at the mid-market rate, with a local account number in the currency your client pays in.</p>
+      <a class="tool-link" data-aff="wise" href="https://wise.com/" target="_blank" rel="noopener">Visit Wise &rarr;</a>
+    </div>
+  </div>
+
+  <p class="disclosure">Some links on this page are affiliate links: if you open an account through one, this site may earn a commission at no extra cost to you. A tool is listed here because it answers a problem this page describes, not because of the payout, and affiliate links are labelled as such. Check each provider's current pricing on its own site.</p>
+</section>
+
+<script>
+(function () {
+  /* ===== AFFILIATE LINKS: paste the issued tracking URLs here, nothing else changes ===== */
+  var AFF = {
+    bonsai: "",      /* Bonsai — FirstPromoter, application pending */
+    freshbooks: "",  /* FreshBooks — PartnerStack, application blocked (LinkedIn URL) */
+    wise: ""         /* Wise — Partnerize, not applied */
+  };
+  var links = document.querySelectorAll('#tools .tool-link');
+  for (var i = 0; i < links.length; i++) {
+    var key = links[i].getAttribute('data-aff');
+    if (AFF[key]) {
+      links[i].href = AFF[key];
+      links[i].setAttribute('rel', 'sponsored noopener');
+      var badge = links[i].closest('.tool').querySelector('.aff-badge');
+      if (badge) badge.hidden = false;
+    }
+  }
+})();
+</script>
 
 <!-- ADSENSE SLOT 3 — 728x90 above the footer (hidden until a unit exists)
 <div class="ad-slot ad-foot no-print" role="complementary" aria-label="Advertisement">

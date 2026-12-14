@@ -331,6 +331,14 @@
   table.fees { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
   table.fees th, table.fees td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
   table.fees th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  /* ---------- recommended tools ---------- */
+  .tool-card { display: flex; flex-direction: column; gap: 7px; }
+  .tool-card .best { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .tool-card h4 { display: flex; align-items: center; gap: 7px; }
+  .tool-link { margin-top: auto; display: inline-block; padding-top: 4px; font-size: 12.8px; font-weight: 700; color: var(--accent); text-decoration: none; }
+  .tool-link:hover { text-decoration: underline; }
+  .aff-badge { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; }
+  .disclosure { font-size: 11.5px; color: var(--muted); margin: 0 0 30px; line-height: 1.55; max-width: 60em; }
   table.fees td:nth-child(2), table.fees td:nth-child(3) { font-family: var(--mono); white-space: nowrap; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 12px; color: var(--muted); }
   footer .frow { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; align-items: center; }
@@ -610,6 +618,32 @@
       </table>
     </div>
     <p class="sub" style="margin:10px 0 0;font-size:12px">Figures are typical 2026 rates for US sellers and are meant as a starting point, not a quote.</p>
+  </section>
+
+  <section class="sect" id="tools" style="margin-bottom:34px">
+    <h2>Tools that change the numbers on this page</h2>
+    <p class="sub">The calculator tells you what a fee or an ad cost does to your margin. These three are where those costs come from.</p>
+    <div class="cols">
+      <div class="card mini tool-card">
+        <div class="best">Product research</div>
+        <h4>Helium 10 <span class="aff-badge" hidden>Affiliate</span></h4>
+        <p>Amazon keyword, sales and competitor data. Worth it when a wrong product choice costs more than the subscription — pick the SKU on numbers, not on a hunch.</p>
+        <a class="tool-link" data-aff="helium10" href="https://www.helium10.com/" target="_blank" rel="noopener">Visit Helium 10 &rarr;</a>
+      </div>
+      <div class="card mini tool-card">
+        <div class="best">Print on demand</div>
+        <h4>Printful <span class="aff-badge" hidden>Affiliate</span></h4>
+        <p>Printing and fulfilment per order, so there is no inventory and no storage fee in your cost of goods. The simplest way to test a design before you commit to stock.</p>
+        <a class="tool-link" data-aff="printful" href="https://www.printful.com/" target="_blank" rel="noopener">Visit Printful &rarr;</a>
+      </div>
+      <div class="card mini tool-card">
+        <div class="best">Store &amp; domain</div>
+        <h4>Hostinger <span class="aff-badge" hidden>Affiliate</span></h4>
+        <p>Hosting, domain and a storefront on one yearly bill. Usually the smallest fixed cost per order in the model — the one that sets your break-even before ads.</p>
+        <a class="tool-link" data-aff="hostinger" href="https://www.hostinger.com/" target="_blank" rel="noopener">Visit Hostinger &rarr;</a>
+      </div>
+    </div>
+    <p class="disclosure">Some links on this page are affiliate links: if you sign up through one, this site may earn a commission at no extra cost to you. A tool is listed here because it answers a cost this page models, not because of the payout, and affiliate links are labelled as such. Always check the provider's own current pricing.</p>
   </section>
 
   <section class="faq">
@@ -986,6 +1020,25 @@
   markPlan();
   load();
   render();
+})();
+
+/* ===== AFFILIATE LINKS: paste the issued tracking URLs here; nothing else changes ===== */
+(function () {
+  var AFF = {
+    helium10: "",   /* Helium 10 — Impact, signup paused at SMS verification */
+    printful: "",   /* Printful — application in review (2-3 business days) */
+    hostinger: ""   /* Hostinger — application in review */
+  };
+  var links = document.querySelectorAll('#tools .tool-link');
+  for (var i = 0; i < links.length; i++) {
+    var key = links[i].getAttribute('data-aff');
+    if (AFF[key]) {
+      links[i].href = AFF[key];
+      links[i].setAttribute('rel', 'sponsored noopener');
+      var badge = links[i].closest('.tool-card').querySelector('.aff-badge');
+      if (badge) badge.hidden = false;
+    }
+  }
 })();
 </script>
 </body>
