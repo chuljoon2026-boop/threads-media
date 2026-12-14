@@ -211,6 +211,18 @@
   .plat.on { background: var(--accent); border-color: var(--accent); color: #06210f; }
   html[data-theme="light"] .plat.on { color: #fff; }
   .plat-note { font-size: 12px; color: var(--muted); margin: 0 0 16px; min-height: 2.6em; }
+  .custom-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; font-size: 11.5px; color: var(--muted); margin: -8px 0 16px; line-height: 1.45; }
+  .custom-line[hidden] { display: none; }
+  .custom-tag {
+    font-size: 9.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 2px 7px; line-height: 1.4;
+  }
+  .custom-reset {
+    font: inherit; font-size: 11.5px; font-weight: 700; color: var(--amber);
+    background: none; border: 0; padding: 0; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .custom-reset:hover { color: var(--ink); }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
   .fields.one { grid-template-columns: 1fr; }
   @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
@@ -266,6 +278,20 @@
   .qbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .qdelta { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; padding: 6px 10px; border-radius: 9px; background: var(--soft); line-height: 1.45; }
   .qdelta b { color: var(--ink); font-weight: 700; }
+  .qcustom {
+    font-size: 9.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 2px 7px; line-height: 1.4;
+  }
+  .qcustom[hidden] { display: none; }
+  .qbtn.edited { border-style: dashed; border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+  .qreset {
+    font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+    padding: 3px 8px; border-radius: 999px; border: 1px solid var(--amber);
+    background: transparent; color: var(--amber); line-height: 1.35;
+  }
+  .qreset:hover { background: var(--amber-soft); }
+  .qreset[hidden] { display: none; }
+  .qreset:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
   .profit-val.flash { animation: numflash .5s ease; }
   @keyframes numflash { from { opacity: .3; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
   .pill { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
@@ -414,6 +440,11 @@
         <button class="plat" data-p="custom">Custom</button>
       </div>
       <p class="plat-note" id="platNote"></p>
+      <p class="custom-line" id="customLine" hidden>
+        <span class="custom-tag">Custom</span>
+        <span id="customLineText">Fees edited from the platform standard.</span>
+        <button type="button" class="custom-reset" id="resetStdBtn">Reset to standard</button>
+      </p>
 
       <h2>2 · The order</h2>
       <p class="hint">Per unit, in your selected currency.</p>
@@ -510,6 +541,7 @@
       <div class="profit-head">
         <div class="quick">
           <span class="quick-k" id="quickLabel">Fee preset</span>
+          <span class="qcustom" id="qCustomBadge" hidden title="Your fee values no longer match the platform standard">Custom</span>
           <div class="qbtns" id="qPresets" role="group" aria-labelledby="quickLabel">
             <button class="qbtn on" data-qp="etsy" aria-pressed="true" title="Etsy — 6.5% transaction + 3% + $0.25">Etsy</button>
             <button class="qbtn" data-qp="shopify" aria-pressed="false" title="Shopify Basic — 0% platform + 2.9% + $0.30">Shopify</button>
@@ -519,6 +551,7 @@
             <button class="qbtn" data-qp="ebay" aria-pressed="false" title="eBay — 13.25% + $0.30">eBay</button>
             <button class="qbtn" data-qp="custom" aria-pressed="false" title="Custom — enter your own fees">Custom</button>
           </div>
+          <button type="button" class="qreset" id="qResetStd" hidden>Reset to standard</button>
         </div>
         <div class="qdelta" id="qDelta" aria-live="polite" hidden></div>
         <div class="profit-label">Net profit per unit</div>
@@ -753,6 +786,23 @@
                    target: 20, units: 100, refund: 0 };
   var state = { cur: "USD", plan: "etsy", adMode: "cpa", preset: true };
   var LAST = null;
+  var FEE_INPUTS = ["feePct", "feeFix", "payPct", "payFix"];
+
+  // the fee inputs no longer match the selected platform's standard rates
+  function isCustomFees() {
+    var p = PRESETS[state.plan];
+    return Math.abs(n("feePct") - p.feePct) > 1e-6
+        || Math.abs(n("feeFix") - p.feeFix) > 1e-6
+        || Math.abs(n("payPct") - p.payPct) > 1e-6
+        || Math.abs(n("payFix") - p.payFix) > 1e-6;
+  }
+  function standardName() {
+    return state.plan === "custom" ? "Custom defaults" : PRESETS[state.plan].name + " standard";
+  }
+  function standardFeesText(p) {
+    return "platform " + pctNum(p.feePct) + "%" + (p.feeFix > 0 ? " + " + money(p.feeFix) : "")
+      + ", payment " + pctNum(p.payPct) + "%" + (p.payFix > 0 ? " + " + money(p.payFix) : "");
+  }
 
   function n(id) { var v = parseFloat(($(id).value || "0").replace(",", ".")); return isFinite(v) ? v : 0; }
   function money(v) {
@@ -823,10 +873,12 @@
       : "per order after all fees";
 
     var pr = PRESETS[state.plan];
-    $("assume").innerHTML = "Assumes <b>" + pr.name + "</b> fees as entered: platform "
-      + pctNum(i.feePct * 100) + "%" + (i.feeFix > 0 ? " + " + money(i.feeFix) : "")
+    var feesLine = "platform " + pctNum(i.feePct * 100) + "%" + (i.feeFix > 0 ? " + " + money(i.feeFix) : "")
       + ", payment " + pctNum(i.payPct * 100) + "%" + (i.payFix > 0 ? " + " + money(i.payFix) : "")
       + ". If your category, country or plan differs, this number is wrong \u2014 check your own fee statement.";
+    $("assume").innerHTML = isCustomFees()
+      ? "Assumes <b>custom</b> fees" + (state.plan === "custom" ? "" : " on <b>" + pr.name + "</b>") + ": " + feesLine
+      : "Assumes <b>" + pr.name + "</b> fees as entered: " + feesLine;
 
     // stacked bar over gross (buyer pays)
     var denom = Math.max(m.gross, 0.0001);
@@ -857,6 +909,7 @@
     $("fProfit").style.color = m.profit >= 0 ? "var(--accent)" : "var(--neg)";
 
     document.querySelectorAll("[data-cur-sym]").forEach(function (el) { el.textContent = CUR[state.cur].sym; });
+    markCustom();
     save();
   }
 
@@ -898,6 +951,32 @@
     }
     render();
   }
+  // keeps the "Custom" label and the reset control in step with the fee inputs
+  function markCustom() {
+    var custom = isCustomFees();
+    var label = "Reset to " + standardName();
+    var badge = $("qCustomBadge"), quickReset = $("qResetStd"), panelReset = $("resetStdBtn"), line = $("customLine");
+    if (badge) badge.hidden = !custom;
+    if (quickReset) { quickReset.hidden = !custom; quickReset.textContent = label; quickReset.title = label + " (" + standardFeesText(PRESETS[state.plan]) + ")"; }
+    if (panelReset) { panelReset.hidden = !custom; panelReset.textContent = label; }
+    if (line) {
+      line.hidden = !custom;
+      var t = $("customLineText");
+      if (t) t.textContent = state.plan === "custom"
+        ? "Your own fee values are in use."
+        : "Fees edited from the " + PRESETS[state.plan].name + " standard.";
+    }
+    document.querySelectorAll("[data-qp]").forEach(function (b) {
+      b.classList.toggle("edited", custom && b.getAttribute("data-qp") === state.plan);
+    });
+  }
+  function resetToStandard() {
+    var p = PRESETS[state.plan];
+    var before = { plan: state.plan, wasCustom: isCustomFees(), profit: LAST ? LAST.profit : 0, margin: LAST ? LAST.margin : 0 };
+    FEE_INPUTS.forEach(function (id) { $(id).value = p[id]; });
+    render();
+    if (before.wasCustom) { showStandardNote(before, p); pulse(); }
+  }
   function markPlan() {
     document.querySelectorAll(".plat").forEach(function (b) {
       var on = b.getAttribute("data-p") === state.plan;
@@ -913,11 +992,13 @@
   // plus a one-line comparison of what the change did to the number on screen
   function choosePreset(key) {
     if (!PRESETS[key]) return;
-    if (key === state.plan) { applyPreset(key); markPlan(); clearDelta(); return; }
-    var before = { plan: state.plan, profit: LAST ? LAST.profit : 0, margin: LAST ? LAST.margin : 0 };
+    var wasCustom = isCustomFees();
+    if (key === state.plan && !wasCustom) { applyPreset(key); markPlan(); clearDelta(); return; }
+    var before = { plan: state.plan, wasCustom: wasCustom, profit: LAST ? LAST.profit : 0, margin: LAST ? LAST.margin : 0 };
     applyPreset(key);
     markPlan();
-    showDelta(before);
+    if (key === before.plan && before.wasCustom) showStandardNote(before, PRESETS[key]);
+    else showDelta(before);
     pulse();
   }
   function showDelta(before) {
@@ -933,7 +1014,23 @@
       body = "net profit " + (dp > 0 ? "+" : "") + money(dp) + " per order ("
         + (dm >= 0 ? "+" : "−") + Math.abs(dm).toFixed(1) + " pts margin).";
     }
-    el.innerHTML = "<b>" + from.name + "</b> → <b>" + to.name + "</b>: " + body;
+    el.innerHTML = "<b>" + from.name + (before.wasCustom ? " (custom)" : "") + "</b> → <b>" + to.name + "</b>: " + body;
+    el.hidden = false;
+  }
+  // what the explicit "reset to standard" click changed
+  function showStandardNote(before, p) {
+    var el = $("qDelta");
+    if (!el || !LAST) return;
+    var dp = LAST.profit - before.profit;
+    var dm = (LAST.margin - before.margin) * 100;
+    var body;
+    if (Math.abs(dp) < 0.005) {
+      body = "net profit is unchanged at these numbers.";
+    } else {
+      body = "net profit " + (dp > 0 ? "+" : "") + money(dp) + " per order ("
+        + (dm >= 0 ? "+" : "−") + Math.abs(dm).toFixed(1) + " pts margin).";
+    }
+    el.innerHTML = "Back to <b>" + standardName() + "</b> (" + standardFeesText(p) + "): " + body;
     el.hidden = false;
   }
   function clearDelta() {
@@ -973,6 +1070,8 @@
   document.querySelectorAll("[data-qp]").forEach(function (b) {
     b.addEventListener("click", function () { choosePreset(b.getAttribute("data-qp")); });
   });
+  $("qResetStd").addEventListener("click", resetToStandard);
+  $("resetStdBtn").addEventListener("click", resetToStandard);
   document.querySelectorAll("[data-cur]").forEach(function (b) {
     b.addEventListener("click", function () { setCurrency(b.getAttribute("data-cur")); });
   });
