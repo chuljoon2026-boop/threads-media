@@ -252,6 +252,22 @@
   .profit-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
   .assume { font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-left: 9px; border-left: 2px solid var(--line); line-height: 1.45; }
   .assume b { color: var(--ink); font-weight: 700; }
+  /* ---------- quick preset switch, sits with the result number ---------- */
+  .quick { display: flex; align-items: baseline; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 11px; }
+  .quick-k { font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .qbtn {
+    font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted); line-height: 1.35;
+  }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .qbtn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .qbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .qdelta { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; padding: 6px 10px; border-radius: 9px; background: var(--soft); line-height: 1.45; }
+  .qdelta b { color: var(--ink); font-weight: 700; }
+  .profit-val.flash { animation: numflash .5s ease; }
+  @keyframes numflash { from { opacity: .3; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
   .pill { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
   .pill.pos { background: var(--accent-soft); color: var(--accent); }
   .pill.neg { background: var(--neg-soft); color: var(--neg); }
@@ -467,6 +483,19 @@
     <!-- ============ RESULTS ============ -->
     <div class="card results" id="results">
       <div class="profit-head">
+        <div class="quick">
+          <span class="quick-k" id="quickLabel">Fee preset</span>
+          <div class="qbtns" id="qPresets" role="group" aria-labelledby="quickLabel">
+            <button class="qbtn on" data-qp="etsy" aria-pressed="true" title="Etsy — 6.5% transaction + 3% + $0.25">Etsy</button>
+            <button class="qbtn" data-qp="shopify" aria-pressed="false" title="Shopify Basic — 0% platform + 2.9% + $0.30">Shopify</button>
+            <button class="qbtn" data-qp="amazonfba" aria-pressed="false" title="Amazon FBA — 15% referral + $5.40 fulfilment">Amazon FBA</button>
+            <button class="qbtn" data-qp="amazonfbm" aria-pressed="false" title="Amazon FBM — 15% referral, you ship">Amazon FBM</button>
+            <button class="qbtn" data-qp="gumroad" aria-pressed="false" title="Gumroad — flat 10%">Gumroad</button>
+            <button class="qbtn" data-qp="ebay" aria-pressed="false" title="eBay — 13.25% + $0.30">eBay</button>
+            <button class="qbtn" data-qp="custom" aria-pressed="false" title="Custom — enter your own fees">Custom</button>
+          </div>
+        </div>
+        <div class="qdelta" id="qDelta" aria-live="polite" hidden></div>
         <div class="profit-label">Net profit per unit</div>
         <div class="profit-val pos" id="profitVal">$0.00</div>
         <div class="profit-sub"><span class="pill pos" id="marginPill">0% net margin</span> &nbsp;<span id="perOrderNote">per order after all fees</span></div>
@@ -658,6 +687,7 @@
                    payPct: 3, payFix: 0.25, cpa: 6, roas: 3, taxIncl: true, taxPct: 0,
                    target: 20, units: 100, refund: 0 };
   var state = { cur: "USD", plan: "etsy", adMode: "cpa", preset: true };
+  var LAST = null;
 
   function n(id) { var v = parseFloat(($(id).value || "0").replace(",", ".")); return isFinite(v) ? v : 0; }
   function money(v) {
@@ -716,6 +746,7 @@
     var i = readInputs();
     i.feeOnShip = state.plan === "etsy" || state.plan === "amazonfbm" || state.plan === "ebay";
     var m = model(i);
+    LAST = m;
 
     $("profitVal").textContent = money(m.profit);
     $("profitVal").className = "profit-val " + (m.profit >= 0 ? "pos" : "neg");
@@ -807,6 +838,49 @@
       var on = b.getAttribute("data-p") === state.plan;
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    document.querySelectorAll("[data-qp]").forEach(function (b) {
+      var on = b.getAttribute("data-qp") === state.plan;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  // switching the preset beside the result: same action as the input panel,
+  // plus a one-line comparison of what the change did to the number on screen
+  function choosePreset(key) {
+    if (!PRESETS[key]) return;
+    if (key === state.plan) { applyPreset(key); markPlan(); clearDelta(); return; }
+    var before = { plan: state.plan, profit: LAST ? LAST.profit : 0, margin: LAST ? LAST.margin : 0 };
+    applyPreset(key);
+    markPlan();
+    showDelta(before);
+    pulse();
+  }
+  function showDelta(before) {
+    var el = $("qDelta");
+    if (!el || !LAST) return;
+    var from = PRESETS[before.plan], to = PRESETS[state.plan];
+    var dp = LAST.profit - before.profit;
+    var dm = (LAST.margin - before.margin) * 100;
+    var body;
+    if (Math.abs(dp) < 0.005) {
+      body = "net profit is unchanged at these numbers.";
+    } else {
+      body = "net profit " + (dp > 0 ? "+" : "") + money(dp) + " per order ("
+        + (dm >= 0 ? "+" : "−") + Math.abs(dm).toFixed(1) + " pts margin).";
+    }
+    el.innerHTML = "<b>" + from.name + "</b> → <b>" + to.name + "</b>: " + body;
+    el.hidden = false;
+  }
+  function clearDelta() {
+    var el = $("qDelta");
+    if (el) { el.hidden = true; el.innerHTML = ""; }
+  }
+  function pulse() {
+    var el = $("profitVal");
+    if (!el) return;
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
   }
   function setAdMode(mode, silent) {
     state.adMode = mode;
@@ -829,7 +903,10 @@
 
   // events
   document.querySelectorAll(".plat").forEach(function (b) {
-    b.addEventListener("click", function () { applyPreset(b.getAttribute("data-p")); markPlan(); });
+    b.addEventListener("click", function () { choosePreset(b.getAttribute("data-p")); });
+  });
+  document.querySelectorAll("[data-qp]").forEach(function (b) {
+    b.addEventListener("click", function () { choosePreset(b.getAttribute("data-qp")); });
   });
   document.querySelectorAll("[data-cur]").forEach(function (b) {
     b.addEventListener("click", function () { setCurrency(b.getAttribute("data-cur")); });
@@ -838,15 +915,15 @@
     b.addEventListener("click", function () { setAdMode(b.getAttribute("data-ad")); });
   });
   ["price", "discount", "cogs", "ship", "feePct", "feeFix", "payPct", "payFix", "cpa", "roas", "taxPct", "target", "units", "refund"]
-    .forEach(function (id) { $(id).addEventListener("input", render); });
-  $("taxIncl").addEventListener("change", render);
+    .forEach(function (id) { $(id).addEventListener("input", function () { clearDelta(); render(); }); });
+  $("taxIncl").addEventListener("change", function () { clearDelta(); render(); });
 
   $("resetBtn").addEventListener("click", function () {
     Object.keys(DEFAULTS).forEach(function (k) {
       var el = $(k); if (!el) return;
       if (el.type === "checkbox") el.checked = DEFAULTS[k]; else el.value = DEFAULTS[k];
     });
-    state.plan = "etsy"; markPlan(); setAdMode("cpa"); applyPreset("etsy");
+    state.plan = "etsy"; markPlan(); setAdMode("cpa"); applyPreset("etsy"); clearDelta();
   });
 
   // theme
