@@ -103,6 +103,7 @@ body { font-family: var(--sans); font-size: 14px; line-height: 1.45; }
 .pro-only { position: relative; }
 .pro-only.locked b { filter: blur(4px); user-select: none; }
 .pro-only.locked b::after { content: "Pro"; font-size: 9px; font-weight: 700; color: var(--accent); margin-left: 6px; filter: none; }
+.pro-only .mini-label b { font-family: var(--mono); font-size: 11px; }
 
 .rates { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card); margin-bottom: 12px; }
 .rates summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted); }

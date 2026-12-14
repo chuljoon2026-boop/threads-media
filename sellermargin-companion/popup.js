@@ -28,7 +28,7 @@
     ['marketChips', 'planBadge', 'price', 'curSymbol', 'shipping', 'cogs', 'shipcost', 'adpct', 'adLabel',
       'netProfit', 'marginPct', 'resultSub', 'resultCard', 'barProfit', 'feeRate', 'feeAmount', 'payRate',
       'payAmount', 'adRate', 'adAmount', 'adRow', 'costAmount', 'totalFees', 'breakEven', 'targetBox',
-      'targetPrice', 'targetMargin', 'feepct', 'paypct', 'currency', 'showPill', 'mpNote', 'ratesVersion',
+      'targetPrice', 'targetMargin', 'targetLabel', 'feepct', 'paypct', 'currency', 'showPill', 'mpNote', 'ratesVersion',
       'copyBtn', 'csvBtn', 'saveBtn', 'presetBox', 'presetList', 'proCard', 'proActiveBox', 'proKeyMask',
       'upgradeBtn', 'licenceKey', 'activateBtn', 'licenceMsg', 'recheckBtn', 'webLink', 'privacyLink',
       'priceHint'].forEach(function (id) { els[id] = $(id); });
@@ -149,6 +149,7 @@
     els.breakEven.textContent = result.breakEven === null ? '—' : fees.money(result.breakEven, currency);
     els.targetPrice.textContent = result.targetPrice === null ? '—' : fees.money(result.targetPrice, currency);
     els.targetBox.classList.toggle('locked', !isPro);
+    if (els.targetLabel) els.targetLabel.textContent = result.targetMargin;
   }
 
   function saveSettings() {
