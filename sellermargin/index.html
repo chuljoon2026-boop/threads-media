@@ -315,7 +315,20 @@
   .wf { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 5px 0; }
   .wf span:last-child { font-family: var(--mono); font-weight: 700; }
   .wf.total { border-top: 1px solid var(--line); margin-top: 5px; padding-top: 8px; font-weight: 800; }
+  .wf.subtotal { border-top: 1px dotted var(--line); margin-top: 4px; padding-top: 7px; font-weight: 800; }
+  .wf.subtotal span:last-child { color: var(--ink); }
+  .wf.outof { padding-left: 12px; position: relative; }
+  .wf.outof::before { content: "↳"; position: absolute; left: 0; color: var(--muted); font-size: 11px; }
   .wf .m { color: var(--muted); font-weight: 600; }
+  .netcheck { margin: 0 20px 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+  .netcheck label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .netcheck label .m { font-weight: 600; }
+  .netcheck .inp { max-width: 200px; }
+  .netcheck-out { margin-top: 9px; font-size: 12px; line-height: 1.5; }
+  .netcheck-out b { font-family: var(--mono); font-weight: 700; }
+  .netcheck-out .msg { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+  .netcheck-out.bad b.gap { color: var(--neg); }
+  .netcheck-out.good b.gap { color: var(--brand); }
   .actions { display: flex; gap: 8px; padding: 0 20px 18px; }
   .actions .btn { flex: 1; }
   /* ---------- upsell ---------- */
@@ -603,9 +616,16 @@
         <div class="wf"><span>Net revenue <span class="m" id="taxNote">— no tax</span></span><span id="revenue">—</span></div>
         <div class="wf"><span>Platform fee</span><span id="fPlat">—</span></div>
         <div class="wf"><span>Payment processing</span><span id="fPay">—</span></div>
-        <div class="wf"><span>COGS + shipping</span><span id="fCost">—</span></div>
-        <div class="wf"><span>Ad cost</span><span id="fAd">—</span></div>
+        <div class="wf subtotal"><span>Payout you receive <span class="m">what the platform sends you</span></span><span id="fPayout">—</span></div>
+        <div class="wf outof"><span>COGS + shipping <span class="m">paid out of the payout</span></span><span id="fCost">—</span></div>
+        <div class="wf outof"><span>Ad cost</span><span id="fAd">—</span></div>
         <div class="wf total"><span>Net profit</span><span id="fProfit">—</span></div>
+      </div>
+
+      <div class="netcheck">
+        <label for="actualPayout">Actual payout for one order <span class="m">optional — paste what the platform paid out and the model shows the gap</span></label>
+        <div class="inp has-pre"><span class="pre" data-cur-sym>$</span><input id="actualPayout" type="number" min="0" step="0.01" value="" placeholder="0.00" inputmode="decimal"></div>
+        <div class="netcheck-out" id="netCheckOut" hidden aria-live="polite"></div>
       </div>
 
       <div class="actions">
@@ -752,6 +772,7 @@
     <div class="dirbadges">
       <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"> <img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"> </a>
       <a href="https://fazier.com" target="_blank" rel="noopener" title="Launched on Fazier"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" alt="Launched on Fazier" width="105" height="44"></a>
+      <a href="https://peerpush.com/p/sellermargin" target="_blank" rel="noopener"><img src="https://peerpush.com/p/sellermargin/badge.png" alt="SellerMargin on PeerPush" width="230" height="65" loading="lazy" style="width: 230px; height: auto;"></a>
     </div>
     <p style="max-width:60em;margin:14px 0 0">Fee tables and results are estimates for planning. Your marketplace's current fee schedule, tax rules and payment provider terms govern the actual amount. Not financial or tax advice.</p>
   </footer>
@@ -916,6 +937,7 @@
     $("fAd").textContent = "−" + money(m.ad).replace("−", "");
     $("fProfit").textContent = money(m.profit);
     $("fProfit").style.color = m.profit >= 0 ? "var(--accent)" : "var(--neg)";
+    renderNetCheck(m);
 
     document.querySelectorAll("[data-cur-sym]").forEach(function (el) { el.textContent = CUR[state.cur].sym; });
     markCustom();
@@ -928,7 +950,8 @@
                 v: { price: $("price").value, discount: $("discount").value, cogs: $("cogs").value, ship: $("ship").value,
                      feePct: $("feePct").value, feeFix: $("feeFix").value, payPct: $("payPct").value, payFix: $("payFix").value,
                      cpa: $("cpa").value, roas: $("roas").value, taxIncl: $("taxIncl").checked, taxPct: $("taxPct").value,
-                     target: $("target").value, units: $("units").value, refund: $("refund").value } };
+                     target: $("target").value, units: $("units").value, refund: $("refund").value,
+                     actualPayout: $("actualPayout").value } };
       localStorage.setItem("sellermargin.v1", JSON.stringify(o));
     } catch (e) {}
   }
@@ -1009,6 +1032,31 @@
     showDelta(before);
     pulse();
   }
+  // "should have netted": compare the modelled payout with the one the seller actually got
+  function renderNetCheck(m) {
+    var out = $("netCheckOut");
+    var payout = m.revenue - m.plat - m.pay;
+    $("fPayout").textContent = money(payout);
+    var actual = n("actualPayout");
+    if (!out) return;
+    if (!(actual > 0)) { out.hidden = true; out.innerHTML = ""; return; }
+    var diff = actual - payout;
+    var abs = Math.abs(diff);
+    var msg;
+    var clean = abs < 0.01;
+    if (clean) {
+      msg = "Matches the model — no fee on this order that the calculator misses.";
+    } else if (diff < 0) {
+      msg = "Short by " + money(abs) + ". Something took it: currency conversion, a payout fee, an off-site or ad fee, a subscription fee, or a fee charged on shipping.";
+    } else {
+      msg = "More than modelled by " + money(abs) + ". Shipping the buyer paid on top, a waived fee, or a shipping subsidy.";
+    }
+    out.className = "netcheck-out " + (clean ? "good" : "bad");
+    out.innerHTML = "Should have netted <b>" + money(payout) + "</b> · received <b>" + money(actual) + "</b> · difference <b class=\"gap\">"
+      + (diff > 0.005 ? "+" : "") + money(diff) + "</b><span class=\"msg\">" + msg + "</span>";
+    out.hidden = false;
+  }
+
   function showDelta(before) {
     var el = $("qDelta");
     if (!el || !LAST) return;
@@ -1086,7 +1134,7 @@
   document.querySelectorAll("[data-ad]").forEach(function (b) {
     b.addEventListener("click", function () { setAdMode(b.getAttribute("data-ad")); });
   });
-  ["price", "discount", "cogs", "ship", "feePct", "feeFix", "payPct", "payFix", "cpa", "roas", "taxPct", "target", "units", "refund"]
+  ["price", "discount", "cogs", "ship", "feePct", "feeFix", "payPct", "payFix", "cpa", "roas", "taxPct", "target", "units", "refund", "actualPayout"]
     .forEach(function (id) { $(id).addEventListener("input", function () { clearDelta(); render(); }); });
   $("taxIncl").addEventListener("change", function () { clearDelta(); render(); });
 
@@ -1135,6 +1183,7 @@
       ["RESULT", "AMOUNT"],
       ["Buyer pays", m.gross.toFixed(2)], ["Net revenue", m.revenue.toFixed(2)],
       ["Platform fee", m.plat.toFixed(2)], ["Payment fee", m.pay.toFixed(2)],
+      ["Payout you receive", (m.revenue - m.plat - m.pay).toFixed(2)],
       ["COGS + shipping", (m.cogs + m.ship).toFixed(2)], ["Ad cost", m.ad.toFixed(2)],
       ["Net profit per unit", m.profit.toFixed(2)], ["Net margin %", (m.margin * 100).toFixed(2)],
       ["Break-even ROAS", m.beRoas ? m.beRoas.toFixed(3) : "n/a"],
