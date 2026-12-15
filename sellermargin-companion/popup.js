@@ -74,6 +74,7 @@
         settings.marketplace = mp.id;
         settings.currency = mp.currency;
         els.currency.value = mp.currency;
+        setCurrency(mp.currency);
         els.feepct.value = mp.feePct;
         els.paypct.value = mp.payPct;
         els.adpct.value = mp.adPct || 0;
