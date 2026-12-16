@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chuljoon2026-boop.github.io/threads-media/sitemap.xml
