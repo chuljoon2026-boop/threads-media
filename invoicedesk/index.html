@@ -118,6 +118,10 @@ textarea{resize:vertical;min-height:64px;line-height:1.45}
 .row.three{grid-template-columns:1fr 1fr 1fr}
 .hint{font-size:11.5px;color:var(--muted);margin-top:6px}
 .seg{display:flex;background:#eef1f6;border-radius:10px;padding:3px;gap:3px}
+.kit-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:9px 16px;background:#eef2ff;border-bottom:1px solid #c7d2fe;color:#312e81;font-size:12.5px;line-height:1.45}
+.kit-bar strong{color:#3730a3}
+.kit-bar a{white-space:nowrap;font-weight:800;color:#fff;background:#4338ca;border-radius:999px;padding:5px 13px;text-decoration:none}
+.kit-bar a:hover{background:#3730a3}
 .seg-btn{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 .seg-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .themes{display:flex;gap:8px}
@@ -385,6 +389,11 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   </div>
 </header>
 
+<div class="kit-bar no-print">
+  <span><strong>Invoice sent?</strong> The Client &amp; Invoice OS kit has the pricing sheet, contract clauses and the payment-reminder emails that get it paid &mdash; <strong>$14 with code LAUNCH40</strong> ($19 after).</span>
+  <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &rarr;</a>
+</div>
+
 <!-- ADSENSE SLOT 1 — leaderboard above the tool.
      Replace this whole div with your AdSense unit after approval, e.g.
      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="1234567890"></ins>
@@ -610,10 +619,10 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
 
     <!-- Kit upsell. Live store link: Gumroad (chuljoon.gumroad.com/l/invoice-os). -->
     <aside class="upsell no-print" aria-label="Freelancer Client and Invoice OS">
-      <div class="kicker">The full kit · $19</div>
+      <div class="kicker">The full kit &middot; $14 with LAUNCH40</div>
       <h4>Freelancer Client &amp; Invoice OS</h4>
-      <p>Pricing formulas, scope and contract clauses, six payment-reminder emails and the offline cash-flow tracker. <span class="price">$19</span> one-time. Launch code <strong>LAUNCH40</strong> takes $5 off at checkout.</p>
-      <a class="cta" href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit →</a>
+      <p>Pricing formulas, scope and contract clauses, six payment-reminder emails and the offline cash-flow tracker. <span class="price">$14</span> <span style="text-decoration:line-through;color:#a5b4fc">$19</span> one-time with launch code <strong>LAUNCH40</strong> at checkout.</p>
+      <a class="cta" href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &mdash; $14 &rarr;</a>
       <div class="fine">Instant download: 21-page guide, invoice tracker CSV, cash-flow dashboard. 30-day refund.</div>
     </aside>
   </section>
