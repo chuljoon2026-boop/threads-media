@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chuljoon2026-boop.github.io/threads-media/sitemap.xml
+Sitemap: https://threads-media-chuljoon2026.vercel.app/sitemap.xml

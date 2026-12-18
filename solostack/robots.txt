@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chuljoon2026-boop.github.io/threads-media/solostack/sitemap.xml
+Sitemap: https://threads-media-chuljoon2026.vercel.app/solostack/sitemap.xml

@@ -8,17 +8,17 @@
 <meta name="description" content="Free margin calculator for Etsy, Shopify, Amazon FBA/FBM, Gumroad and eBay sellers. Enter price, COGS, shipping, platform fees and ad spend to see net profit, net margin, break-even ROAS and the lowest price you can charge.">
 <meta name="keywords" content="seller margin calculator, etsy fee calculator, amazon fba profit calculator, break-even roas, shopify profit calculator, ecommerce profit margin">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://chuljoon2026-boop.github.io/threads-media/sellermargin/">
+<link rel="canonical" href="https://threads-media-chuljoon2026.vercel.app/sellermargin/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SellerMargin">
 <meta property="og:title" content="SellerMargin — know your real profit before you price">
 <meta property="og:description" content="Free calculator for online sellers: platform fees, payment fees, COGS, shipping, ads. Net profit, margin %, break-even ROAS and minimum price in one screen.">
-<meta property="og:url" content="https://chuljoon2026-boop.github.io/threads-media/sellermargin/">
-<meta property="og:image" content="https://chuljoon2026-boop.github.io/threads-media/sellermargin/og-cover.png">
+<meta property="og:url" content="https://threads-media-chuljoon2026.vercel.app/sellermargin/">
+<meta property="og:image" content="https://threads-media-chuljoon2026.vercel.app/sellermargin/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SellerMargin — free profit &amp; break-even ROAS calculator">
 <meta name="twitter:description" content="Enter price, costs, fees and ads. See net profit, margin, break-even ROAS and your minimum price instantly.">
-<meta name="twitter:image" content="https://chuljoon2026-boop.github.io/threads-media/sellermargin/og-cover.png">
+<meta name="twitter:image" content="https://threads-media-chuljoon2026.vercel.app/sellermargin/og-cover.png">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 44V20h8l6 12 6-12h8v24h-7V31l-5 10h-4l-5-10v13z' fill='%234ade80'/%3E%3C/svg%3E">
@@ -29,7 +29,7 @@
   "name": "SellerMargin",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
-  "url": "https://chuljoon2026-boop.github.io/threads-media/sellermargin/",
+  "url": "https://threads-media-chuljoon2026.vercel.app/sellermargin/",
   "description": "Free profit, fee and break-even ROAS calculator for Etsy, Shopify, Amazon, Gumroad and eBay sellers.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
@@ -437,26 +437,26 @@
     <button class="icon-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark theme">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
     </button>
-    <a class="btn btn-primary btn-sm" href="#kit" style="white-space:nowrap" title="Launch code SELLER40 takes the $19 kit down to $14">Get the kit &middot; $14</a>
+    <a class="btn btn-primary btn-sm" href="#kit" style="white-space:nowrap" title="Launch code SELLER40 takes the $19 kit down to $14">Get the kit, $14</a>
   </div>
 </header>
 
 <div class="shell" id="top">
 
   <section class="hero">
-    <div class="tag">Free seller calculator · no signup</div>
+    <div class="tag">Free seller calculator. No signup</div>
     <h1>Know your <em>real</em> profit before you set the price.</h1>
     <p class="lede">Platform fees, payment fees, shipping, ad spend and tax all eat the same order. Put them in one place and see what actually lands in your account — plus the minimum price and break-even ROAS you need to stay profitable.</p>
     <div class="badges">
       <span>Etsy</span><span>Shopify</span><span>Amazon FBA / FBM</span><span>Gumroad</span><span>eBay</span><span>Custom</span>
-      <span>USD · EUR · GBP · KRW</span><span>CSV export</span>
+      <span>USD, EUR, GBP, KRW</span><span>CSV export</span>
     </div>
   </section>
 
   <div class="grid">
     <!-- ============ INPUT ============ -->
     <div class="card panel">
-      <h2>1 · Where you sell</h2>
+      <h2>{n}. Where you sell</h2>
       <p class="hint">Presets fill in the standard fees. Everything stays editable.</p>
       <div class="platforms" id="platforms" role="group" aria-label="Platform preset">
         <button class="plat on" data-p="etsy">Etsy</button>
@@ -474,7 +474,7 @@
         <button type="button" class="custom-reset" id="resetStdBtn">Reset to standard</button>
       </p>
 
-      <h2>2 · The order</h2>
+      <h2>{n}. The order</h2>
       <p class="hint">Per unit, in your selected currency.</p>
       <div class="fields">
         <div class="field">
@@ -497,7 +497,7 @@
 
       <div class="divider"></div>
 
-      <h2>3 · Fees</h2>
+      <h2>{n}. Fees</h2>
       <p class="hint" id="feeHint">Platform fee is charged on price + shipping on Etsy.</p>
       <div class="fields">
         <div class="field">
@@ -520,7 +520,7 @@
 
       <div class="divider"></div>
 
-      <h2>4 · Ads</h2>
+      <h2>{n}. Ads</h2>
       <p class="hint">Choose how you buy traffic. Either way it is charged per order.</p>
       <div class="toggles" role="group" aria-label="Ad cost mode">
         <button class="chip on" data-ad="cpa">Cost per order (CPA)</button>
@@ -539,7 +539,7 @@
 
       <div class="divider"></div>
 
-      <h2>5 · Tax &amp; targets</h2>
+      <h2>{n}. Tax &amp; targets</h2>
       <div class="toggles" style="margin-bottom:12px">
         <label class="check"><input type="checkbox" id="taxIncl" checked> Price includes tax (VAT / GST)</label>
       </div>
@@ -633,12 +633,12 @@
       </div>
 
       <a class="kit-strip" id="kitStrip" href="https://chuljoon.gumroad.com/l/sellermargin" rel="noopener">
-        <span><b>One order is not a business.</b> The Profit &amp; Pricing OS is the fee tables, pricing ladders and SKU tracker behind this number &mdash; <b>$14 with code SELLER40</b> ($19 after the launch code ends).</span>
+        <span><b>Most sellers price from one order and only find out in the payout report.</b> The Profit &amp; Pricing OS is the fee tables, pricing ladders and SKU tracker behind this number: price the next order so the money stays &mdash; <b>$14 with code SELLER40</b> ($19 after the launch code ends).</span>
         <span class="kit-strip-go">Get it &rarr;</span>
       </a>
 
       <a href="https://chuljoon.gumroad.com/l/fee-cheat-sheet-2026" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 2px;padding:12px 16px;border:1px solid rgba(74,222,128,.45);border-radius:12px;background:rgba(74,222,128,.07);text-decoration:none;color:inherit">
-        <span style="font-size:14px;line-height:1.45"><b>Only want the fee numbers?</b> Seller Fee Cheat Sheet 2026: every fee table, the break-even ROAS table and an offline calculator. <b>$7</b></span>
+        <span style="font-size:14px;line-height:1.45"><b>Only want every 2026 fee table on one page?</b> Seller Fee Cheat Sheet 2026 is a 6-page PDF (Etsy, eBay, Amazon FBA/FBM, Shopify, Gumroad fee tables plus the break-even ROAS table) and an offline copy of this calculator. <b>$7</b>, instant download.</span>
         <span style="font-weight:700;color:#4ade80;white-space:nowrap">$7 &rarr;</span>
       </a>
 
@@ -659,13 +659,13 @@
   <!-- ============ COMPANION (chrome extension) ============ -->
   <section class="companion" id="companion">
     <div>
-      <div class="kick">Chrome extension &middot; free</div>
+      <div class="kick">Chrome extension. Free</div>
       <h3>Run this calculator on the listing page you already have open</h3>
       <p>SellerMargin Companion shows the profit pill next to the price on Etsy, eBay, Amazon, Shopify storefronts, TikTok Shop, Naver Smart Store and Coupang: the same fee maths as this page, the line-by-line breakdown, the break-even price and the price that hits your target margin. Right-click any price to check it, and keep your cost presets saved.</p>
     </div>
     <div class="companion-cta">
-      <a class="btn btn-accent" href="https://chuljoon2026-boop.github.io/threads-media/sellermargin-companion/">Get it for Chrome &rarr;</a>
-      <div class="note">Free &middot; no account &middot; the maths runs in your browser</div>
+      <a class="btn btn-accent" href="https://chromewebstore.google.com/detail/sellermargin-companion/ccialngeohnnmglmplifnlpbaolheneh" target="_blank" rel="noopener">Add it to Chrome, free &rarr;</a>
+      <div class="note">Now live on the Chrome Web Store. Free, no account, the maths runs in your browser</div>
     </div>
   </section>
 
@@ -675,6 +675,7 @@
       <div class="kick">The paid system</div>
       <h3>Seller Profit &amp; Pricing OS — $19</h3>
       <p>This calculator answers one order. The OS is the workbook behind it: every fee table, the pricing ladders, and the tracker that tells you which SKUs actually make money after returns.</p>
+      <p style="margin:0 0 8px;font-size:13px;opacity:.9"><b>First ten minutes:</b> price your best seller off the ladder so the target margin survives the fees, then drop your last 30 orders into the SKU tracker and see which ones were actually paying you.</p>
       <ul>
         <li>19-page pricing &amp; margin guide (PDF, English)</li>
         <li>SKU margin tracker with formulas (CSV + Excel)</li>
@@ -684,9 +685,9 @@
     </div>
     <div class="price-box">
       <div class="price">$14 <span style="font-size:15px;font-weight:700;color:var(--muted);text-decoration:line-through;vertical-align:6px;margin-left:6px">$19</span></div>
-      <div class="price-note">Launch code <b>SELLER40</b> at checkout &middot; one-time &middot; instant download</div>
+      <div class="price-note">Launch code <b>SELLER40</b> at checkout. One-time payment. Instant download</div>
       <a class="btn btn-accent" id="kitLink" href="https://chuljoon.gumroad.com/l/sellermargin" rel="noopener">Get the kit →</a>
-      <div class="price-note" style="margin-top:10px">Only want the fee numbers? <a href="https://chuljoon.gumroad.com/l/fee-cheat-sheet-2026" rel="noopener" style="color:#4ade80;font-weight:700">Fee Cheat Sheet 2026 &middot; $7 →</a></div>
+      <div class="price-note" style="margin-top:10px">Only want the fee numbers? <a href="https://chuljoon.gumroad.com/l/fee-cheat-sheet-2026" rel="noopener" style="color:#4ade80;font-weight:700">Fee Cheat Sheet 2026, $7 →</a></div>
       <div class="guarantee">30-day refund, no questions. Prices in USD.</div>
     </div>
   </section>
@@ -787,7 +788,7 @@
 
   <footer>
     <div class="frow">
-      <div>© 2026 SellerMargin · a free tool for independent sellers</div>
+      <div>© 2026 SellerMargin. A free tool for independent sellers</div>
       <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#kit">$19 kit</a><a href="https://sellermargin.substack.com" target="_blank" rel="noopener">Newsletter</a></div>
     </div>
     <div class="dirbadges">
@@ -1073,7 +1074,7 @@
       msg = "More than modelled by " + money(abs) + ". Shipping the buyer paid on top, a waived fee, or a shipping subsidy.";
     }
     out.className = "netcheck-out " + (clean ? "good" : "bad");
-    out.innerHTML = "Should have netted <b>" + money(payout) + "</b> · received <b>" + money(actual) + "</b> · difference <b class=\"gap\">"
+    out.innerHTML = "Should have netted <b>" + money(payout) + "</b>, received <b>" + money(actual) + "</b>. Difference <b class=\"gap\">"
       + (diff > 0.005 ? "+" : "") + money(diff) + "</b><span class=\"msg\">" + msg + "</span>";
     out.hidden = false;
   }

@@ -10,9 +10,9 @@
 <meta property="og:title" content="Free Invoice Generator — InvoiceDesk">
 <meta property="og:description" content="Create a clean, professional invoice in 60 seconds. Tax, discount and currency built in. Print to PDF instantly. 100% free, no signup.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://chuljoon2026-boop.github.io/threads-media/invoicedesk/">
+<meta property="og:url" content="https://threads-media-chuljoon2026.vercel.app/invoicedesk/">
 <meta property="og:site_name" content="InvoiceDesk">
-<link rel="canonical" href="https://chuljoon2026-boop.github.io/threads-media/invoicedesk/">
+<link rel="canonical" href="https://threads-media-chuljoon2026.vercel.app/invoicedesk/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234338ca'/%3E%3Cpath d='M10 8h9l5 5v11a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z' fill='white' opacity='.95'/%3E%3Cpath d='M19 8v5h5' fill='%23c7d2fe'/%3E%3Cpath d='M12 17h8M12 21h5' stroke='%234338ca' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* ============ design tokens ============ */
@@ -339,7 +339,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "InvoiceDesk - Free Invoice Generator",
-  "url": "https://chuljoon2026-boop.github.io/threads-media/invoicedesk/",
+  "url": "https://threads-media-chuljoon2026.vercel.app/invoicedesk/",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any (web browser)",
   "description": "Free browser-based invoice and quote generator with line items, tax, discount, 30+ currencies, logo and signature, and print-to-PDF export.",
@@ -599,7 +599,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   <!-- ================= PREVIEW ================= -->
   <section class="preview-wrap" aria-label="Preview">
     <div class="preview-toolbar no-print">
-      <span class="pill">A4 · 210 × 297 mm</span>
+      <span class="pill">A4, 210 × 297 mm</span>
       <span class="saved" id="savedTag">Saved</span>
       <span>Print → “Save as PDF”</span>
     </div>
@@ -619,7 +619,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
 
     <!-- Kit upsell. Live store link: Gumroad (chuljoon.gumroad.com/l/invoice-os). -->
     <aside class="upsell no-print" aria-label="Freelancer Client and Invoice OS">
-      <div class="kicker">The full kit &middot; $14 with LAUNCH40</div>
+      <div class="kicker">The full kit, $14 with LAUNCH40</div>
       <h4>Freelancer Client &amp; Invoice OS</h4>
       <p>Pricing formulas, scope and contract clauses, six payment-reminder emails and the offline cash-flow tracker. <span class="price">$14</span> <span style="text-decoration:line-through;color:#a5b4fc">$19</span> one-time with launch code <strong>LAUNCH40</strong> at checkout.</p>
       <a class="cta" href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &mdash; $14 &rarr;</a>
@@ -1022,7 +1022,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
       '<div class="p-head">' +
         '<div class="p-who">' + logoHTML +
           '<div class="p-biz-name">' + (esc(state.from.name) || 'Your business') + '</div>' +
-          '<div class="p-biz-lines">' + esc([state.from.email, state.from.phone].filter(function (x) { return String(x || '').trim(); }).join(' · ')) +
+          '<div class="p-biz-lines">' + esc([state.from.email, state.from.phone].filter(function (x) { return String(x || '').trim(); }).join(', ')) +
             (String(state.from.address || '').trim() ? '<br>' + esc(nl(state.from.address)) : '') +
             (String(state.from.taxId || '').trim() ? '<br>' + esc(state.from.taxId) : '') +
           '</div>' +
@@ -1059,7 +1059,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
         '<div class="p-totals"><table>' + totalsRows + '</table>' + wordsHTML + '</div>' +
       '</div>' +
       signHTML +
-      '<div class="p-foot"><span>' + (esc(state.from.name) || '') + (String(state.meta.number || '').trim() ? ' · ' + esc(state.meta.number) : '') + '</span><span>Made with InvoiceDesk</span></div>';
+      '<div class="p-foot"><span>' + (esc(state.from.name) || '') + (String(state.meta.number || '').trim() ? ', ' + esc(state.meta.number) : '') + '</span><span>Made with InvoiceDesk</span></div>';
 
     var paper = $('paper');
     if (paper) paper.innerHTML = html;

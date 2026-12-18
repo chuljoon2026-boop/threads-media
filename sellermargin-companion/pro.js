@@ -8,8 +8,8 @@
   var LICENSE_STORAGE_KEY = 'smc.license';
   var GRACE_DAYS = 14;
   var PRO_URL = 'https://chuljoon.gumroad.com/l/sellermargin-companion';
-  var WEB_URL = 'https://chuljoon2026-boop.github.io/threads-media/sellermargin/';
-  var PRIVACY_URL = 'https://chuljoon2026-boop.github.io/threads-media/sellermargin-companion/privacy.html';
+  var WEB_URL = 'https://threads-media-chuljoon2026.vercel.app/sellermargin/';
+  var PRIVACY_URL = 'https://threads-media-chuljoon2026.vercel.app/sellermargin-companion/privacy.html';
   var PRODUCT_ID = 'XN9pa_I6wOJxP4b9QBQNvg==';
 
   function nowMs() {

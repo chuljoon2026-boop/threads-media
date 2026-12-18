@@ -132,8 +132,8 @@
     els.netProfit.textContent = fees.money(result.net, currency);
     els.marginPct.textContent = result.margin + '% margin';
     els.resultSub.textContent = 'Order ' + fees.money(result.orderValue, currency) +
-      '  ·  fees ' + fees.money(result.totalFees, currency) +
-      '  ·  costs ' + fees.money(result.cogs + result.shipCost, currency);
+      ', fees ' + fees.money(result.totalFees, currency) +
+      ', costs ' + fees.money(result.cogs + result.shipCost, currency);
     els.resultCard.classList.toggle('neg', result.net < 0);
     var width = Math.max(0, Math.min(100, result.margin));
     els.barProfit.style.width = width + '%';
@@ -186,11 +186,11 @@
     var lines = [
       'SellerMargin Companion — ' + currentMp.name,
       'Price ' + fees.money(r.price, c) + '  →  you keep ' + fees.money(r.net, c) + ' (' + r.margin + '%)',
-      'Marketplace fee ' + fees.money(r.marketplaceFee, c) + ' · payment ' + fees.money(r.paymentFee, c) +
-        (r.adPct ? ' · ads ' + fees.money(r.adFee, c) : ''),
-      'COGS ' + fees.money(r.cogs, c) + ' · shipping ' + fees.money(r.shipCost, c),
+      'Marketplace fee ' + fees.money(r.marketplaceFee, c) + ', payment ' + fees.money(r.paymentFee, c) +
+        (r.adPct ? ', ads ' + fees.money(r.adFee, c) : ''),
+      'COGS ' + fees.money(r.cogs, c) + ', shipping ' + fees.money(r.shipCost, c),
       'Break-even ' + (r.breakEven === null ? '—' : fees.money(r.breakEven, c)),
-      'Rates ' + r.ratesVersion + ' · sellermargin'
+      'Rates ' + r.ratesVersion + ', sellermargin'
     ];
     return lines.join('\n');
   }
@@ -288,7 +288,7 @@
   function savePreset() {
     if (!isPro) { toast('Saved presets are a Pro feature'); return; }
     var r = lastResult;
-    var name = currentMp.short + ' · ' + fees.money(r.price, els.currency.value) + ' → ' + r.margin + '%';
+    var name = currentMp.short + ', ' + fees.money(r.price, els.currency.value) + ' → ' + r.margin + '%';
     loadPresets().then(function (list) {
       var next = list.concat([{
         name: name,
