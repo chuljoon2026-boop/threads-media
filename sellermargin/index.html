@@ -448,7 +448,7 @@
     <h1>Know your <em>real</em> profit before you set the price.</h1>
     <p class="lede">Platform fees, payment fees, shipping, ad spend and tax all eat the same order. Put them in one place and see what actually lands in your account — plus the minimum price and break-even ROAS you need to stay profitable.</p>
     <div class="badges">
-      <span>Etsy</span><span>Shopify</span><span>Amazon FBA / FBM</span><span>Gumroad</span><span>eBay</span><span>Custom</span>
+      <span>Etsy</span><span>Shopify</span><span>Amazon FBA / FBM</span><span>Gumroad</span><span>eBay</span><span>TikTok Shop</span><span>Custom</span>
       <span>USD, EUR, GBP, KRW</span><span>CSV export</span>
     </div>
   </section>
@@ -465,6 +465,7 @@
         <button class="plat" data-p="amazonfbm">Amazon FBM</button>
         <button class="plat" data-p="gumroad">Gumroad</button>
         <button class="plat" data-p="ebay">eBay</button>
+        <button class="plat" data-p="tiktok">TikTok Shop</button>
         <button class="plat" data-p="custom">Custom</button>
       </div>
       <p class="plat-note" id="platNote"></p>
@@ -577,6 +578,7 @@
             <button class="qbtn" data-qp="amazonfbm" aria-pressed="false" title="Amazon FBM — 15% referral, you ship">Amazon FBM</button>
             <button class="qbtn" data-qp="gumroad" aria-pressed="false" title="Gumroad — flat 10%">Gumroad</button>
             <button class="qbtn" data-qp="ebay" aria-pressed="false" title="eBay — 13.6% + $0.40 per order">eBay</button>
+            <button class="qbtn" data-qp="tiktok" aria-pressed="false" title="TikTok Shop — 6% referral fee">TikTok Shop</button>
             <button class="qbtn" data-qp="custom" aria-pressed="false" title="Custom — enter your own fees">Custom</button>
           </div>
           <button type="button" class="qreset" id="qResetStd" hidden>Reset to standard</button>
@@ -725,6 +727,7 @@
           <tr><td>Amazon FBM</td><td>15% referral</td><td>included</td><td>You pay the carrier; referral is calculated on item + shipping</td></tr>
           <tr><td>Gumroad</td><td>10%</td><td>included</td><td>Flat 10% covers processing; payout fees and currency conversion sit outside it</td></tr>
           <tr><td>eBay</td><td>13.6%</td><td>included</td><td>Final value fee on the total sale (item + shipping + sales tax), $0.30 per order at $10 or less and $0.40 over, 2.35% above $7,500 per item; books, movies and music 15.3%</td></tr>
+          <tr><td>TikTok Shop</td><td>6%</td><td>included</td><td>Referral fee covers TikTok Shop fees except shipping and tax; 5% for jewelry and pre-owned; creator affiliate commission and ads are separate</td></tr>
         </tbody>
       </table>
     </div>
@@ -829,6 +832,9 @@
     ebay:     { name: "eBay",        feePct: 13.6, feeFix: 0.40, payPct: 0, payFix: 0,
                 note: "eBay: 13.6% final value fee on the total sale (item + shipping + sales tax) up to $7,500 per item, 2.35% above, plus $0.40 per order ($0.30 at $10 or less). Books, movies and music are 15.3%. Promoted listings add a percentage of the sale.",
                 feeHint: "Final value fee applies to item + shipping + tax in most categories." },
+    tiktok:   { name: "TikTok Shop", feePct: 6, feeFix: 0, payPct: 0, payFix: 0,
+                note: "TikTok Shop US: 6% referral fee for most categories (5% for jewelry and pre-owned). The referral fee covers TikTok Shop fees except shipping and tax; there is no separate payment processing line on current US orders. Creator affiliate commission is separate.",
+                feeHint: "The referral fee is charged on customer payment plus platform discount minus tax, so a shipping fee the customer pays is part of the base." },
     custom:   { name: "Custom",      feePct: 5, feeFix: 0, payPct: 2.9, payFix: 0.30,
                 note: "Custom: set every fee yourself. Use this for your own store, a wholesale channel or a marketplace not listed here.",
                 feeHint: "Enter the fees you are actually charged." }
@@ -911,7 +917,7 @@
 
   function render() {
     var i = readInputs();
-    i.feeOnShip = state.plan === "etsy" || state.plan === "amazonfbm" || state.plan === "ebay";
+    i.feeOnShip = state.plan === "etsy" || state.plan === "amazonfbm" || state.plan === "ebay" || state.plan === "tiktok";
     var m = model(i);
     LAST = m;
 
@@ -1187,7 +1193,7 @@
 
   // CSV
   $("csvBtn").addEventListener("click", function () {
-    var i = readInputs(); i.feeOnShip = state.plan === "etsy" || state.plan === "amazonfbm" || state.plan === "ebay";
+    var i = readInputs(); i.feeOnShip = state.plan === "etsy" || state.plan === "amazonfbm" || state.plan === "ebay" || state.plan === "tiktok";
     var m = model(i);
     var rows = [
       ["SellerMargin export", new Date().toISOString().slice(0, 10)],
