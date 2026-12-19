@@ -576,7 +576,7 @@
             <button class="qbtn" data-qp="amazonfba" aria-pressed="false" title="Amazon FBA — 15% referral + $5.40 fulfilment">Amazon FBA</button>
             <button class="qbtn" data-qp="amazonfbm" aria-pressed="false" title="Amazon FBM — 15% referral, you ship">Amazon FBM</button>
             <button class="qbtn" data-qp="gumroad" aria-pressed="false" title="Gumroad — flat 10%">Gumroad</button>
-            <button class="qbtn" data-qp="ebay" aria-pressed="false" title="eBay — 13.25% + $0.30">eBay</button>
+            <button class="qbtn" data-qp="ebay" aria-pressed="false" title="eBay — 13.6% + $0.40 per order">eBay</button>
             <button class="qbtn" data-qp="custom" aria-pressed="false" title="Custom — enter your own fees">Custom</button>
           </div>
           <button type="button" class="qreset" id="qResetStd" hidden>Reset to standard</button>
@@ -724,7 +724,7 @@
           <tr><td>Amazon FBA</td><td>15% referral</td><td>included</td><td>Fulfilment fee by size tier, monthly storage, returns processing, inbound freight</td></tr>
           <tr><td>Amazon FBM</td><td>15% referral</td><td>included</td><td>You pay the carrier; referral is calculated on item + shipping</td></tr>
           <tr><td>Gumroad</td><td>10%</td><td>included</td><td>Flat 10% covers processing; payout fees and currency conversion sit outside it</td></tr>
-          <tr><td>eBay</td><td>~13.25%</td><td>varies</td><td>Final value fee on item + shipping + tax in most categories</td></tr>
+          <tr><td>eBay</td><td>13.6%</td><td>included</td><td>Final value fee on the total sale (item + shipping + sales tax), $0.30 per order at $10 or less and $0.40 over, 2.35% above $7,500 per item; books, movies and music 15.3%</td></tr>
         </tbody>
       </table>
     </div>
@@ -826,8 +826,8 @@
     gumroad:  { name: "Gumroad",     feePct: 10, feeFix: 0, payPct: 0, payFix: 0,
                 note: "Gumroad: flat 10% per sale, which includes payment processing. Payout fees and currency conversion happen outside the sale.",
                 feeHint: "Digital products: set COGS and shipping to 0 for a clean margin read." },
-    ebay:     { name: "eBay",        feePct: 13.25, feeFix: 0.30, payPct: 0, payFix: 0,
-                note: "eBay: about 13.25% final value fee for most categories (capped), plus $0.30 per order. Promoted listings add a percentage of the sale.",
+    ebay:     { name: "eBay",        feePct: 13.6, feeFix: 0.40, payPct: 0, payFix: 0,
+                note: "eBay: 13.6% final value fee on the total sale (item + shipping + sales tax) up to $7,500 per item, 2.35% above, plus $0.40 per order ($0.30 at $10 or less). Books, movies and music are 15.3%. Promoted listings add a percentage of the sale.",
                 feeHint: "Final value fee applies to item + shipping + tax in most categories." },
     custom:   { name: "Custom",      feePct: 5, feeFix: 0, payPct: 2.9, payFix: 0.30,
                 note: "Custom: set every fee yourself. Use this for your own store, a wholesale channel or a marketplace not listed here.",
