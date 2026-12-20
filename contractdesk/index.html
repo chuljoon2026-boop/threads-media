@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Freelance Contract &amp; Statement of Work Generator | ContractDesk</title>
+<meta name="description" content="Free freelance contract and statement of work generator. Add the parties, deliverables, revisions, deposit, kill fee and IP terms, then print or save a clean PDF. No signup, works offline in your browser.">
+<meta name="theme-color" content="#1e3a8a">
+<meta property="og:title" content="Free Freelance Contract &amp; SOW Generator — ContractDesk">
+<meta property="og:description" content="Put the scope, deposit, revision rounds and kill fee in writing in five minutes. Plain-English freelance contract and SOW, ready to sign. 100% free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://threads-media-chuljoon2026.vercel.app/contractdesk/">
+<meta property="og:site_name" content="ContractDesk">
+<link rel="canonical" href="https://threads-media-chuljoon2026.vercel.app/contractdesk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Cpath d='M9 6h10l4 4v16H9z' fill='white'/%3E%3Cpath d='M18 6v5h5' fill='%23bfdbfe'/%3E%3Cpath d='M12 15h8M12 18.5h8M12 22h5' stroke='%231e3a8a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ============ design tokens ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f2f4f8;
+  --panel:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e6ee;
+  --accent:#1e3a8a;
+  --accent-soft:#e7ecfb;
+  --accent-ink:#172554;
+  --ok:#0f766e;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 30px rgba(15,23,42,.06);
+  --paper-accent:#1e3a8a;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0 0 .5em;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ============ top bar ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 22px;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px;color:var(--ink);text-decoration:none}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.brand svg{flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);cursor:pointer;font-weight:600;font-size:13.5px;
+  transition:transform .06s ease, box-shadow .15s ease, background .15s ease;
+  text-decoration:none;
+}
+.btn:hover{background:#fafafa}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(30,58,138,.28)}
+.btn.primary:hover{background:var(--accent-ink)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#e9edf5;color:var(--ink)}
+.btn.small{padding:6px 10px;font-size:12.5px;border-radius:8px}
+
+/* ============ layout ============ */
+.layout{
+  display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);
+  gap:26px;max-width:1480px;margin:0 auto;padding:22px;
+  align-items:start;
+}
+.editor{display:flex;flex-direction:column;gap:12px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 16px 14px;box-shadow:var(--shadow);
+}
+.card > h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h3 .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:var(--accent-soft);
+  color:var(--accent);font-size:11px;font-weight:700;letter-spacing:0;
+}
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px;letter-spacing:.01em}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;padding:8px 10px;border:1px solid #d5dbe7;border-radius:9px;
+  background:#fff;color:var(--ink);font:inherit;font-size:13.5px;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,58,138,.12)
+}
+textarea{resize:vertical;min-height:64px;line-height:1.45}
+.row{display:grid;gap:10px}
+.row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+.seg{display:flex;background:#e8ecf5;border-radius:10px;padding:3px;gap:3px}
+.kit-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:9px 16px;background:#e5ecfb;border-bottom:1px solid #bcd0f5;color:#1e3a8a;font-size:12.5px;line-height:1.45}
+.kit-bar strong{color:#172554}
+.kit-bar a{white-space:nowrap;font-weight:800;color:#fff;background:#1e3a8a;border-radius:999px;padding:5px 13px;text-decoration:none}
+.kit-bar a:hover{background:#172554}
+.seg-btn{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.seg-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.themes{display:flex;gap:8px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch[aria-pressed=true]{border-color:#0f172a;box-shadow:0 0 0 3px #fff inset}
+
+/* ============ deliverables ============ */
+.deliv-head,.deliv-row{
+  display:grid;grid-template-columns:1fr 132px 28px;gap:6px;align-items:center;
+}
+.deliv-head{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 2px 6px}
+.deliv-row{margin-bottom:6px}
+.deliv-row input{padding:8px 8px;font-size:13px}
+.icon-btn{
+  width:26px;height:26px;border-radius:7px;border:1px solid transparent;background:transparent;
+  color:#98a2b3;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center
+}
+.icon-btn:hover{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.add-item{margin-top:4px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:4px}
+.check-line{display:flex;align-items:center;gap:8px}
+.check-line input{width:16px;height:16px}
+.check-line label{margin:0;font-size:12.5px;color:var(--ink);font-weight:500}
+
+/* ============ preview ============ */
+.preview-wrap{display:flex;flex-direction:column;gap:14px}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}
+.preview-toolbar .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:600}
+.paper-scroll{
+  position:sticky;top:74px;
+  background:#dce1ea;border-radius:16px;padding:18px;overflow:auto;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.08);
+  max-height:calc(100vh - 290px);
+}
+
+/* ============ the document (screen + print) ============ */
+.paper{
+  width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#111827;
+  padding:18mm 18mm 14mm;
+  box-shadow:0 12px 34px rgba(15,23,42,.22);
+  position:relative;
+  font-family:Georgia,"Times New Roman",Times,serif;
+  font-size:10.3pt;line-height:1.5;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.paper *{box-sizing:border-box}
+.c-top{display:flex;justify-content:space-between;align-items:baseline;gap:10mm;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:8.4pt;color:#64748b}
+.c-top strong{color:#0f172a;font-size:9.4pt;letter-spacing:.02em}
+.c-title{
+  text-align:center;font-size:23pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  color:var(--paper-accent);margin:8mm 0 2.4mm;line-height:1.15;
+}
+.c-subtitle{text-align:center;font-size:10.6pt;color:#334155;font-style:italic;margin-bottom:5mm}
+.c-rule{height:1.6px;background:var(--paper-accent);border:0;margin:0 0 6mm;opacity:.85}
+.c-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 8mm;
+  border:1px solid #dbe2ef;border-radius:2mm;padding:3.6mm 4.4mm;margin-bottom:7mm;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:8.8pt;line-height:1.4;
+}
+.c-meta div span{display:block;font-size:6.9pt;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#94a3b8;margin-bottom:.6mm}
+.c-meta div strong{font-weight:600;color:#0f172a}
+.c-sec{margin-bottom:5.4mm;break-inside:auto}
+.c-sec h2{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+  font-size:9.6pt;font-weight:700;letter-spacing:.02em;color:#0f172a;margin:0 0 1.8mm;
+  padding-bottom:1.2mm;border-bottom:1px solid #e2e8f0;
+}
+.c-sec p{margin:0 0 2mm;text-align:justify}
+.c-sec ul{margin:0 0 2mm;padding-left:5.5mm}
+.c-sec li{margin-bottom:.8mm}
+.c-strong{font-weight:700;color:#0f172a}
+table.c-deliv{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:8.9pt}
+table.c-deliv th{font-size:7.2pt;letter-spacing:.09em;text-transform:uppercase;color:#64748b;text-align:left;padding:0 0 1.6mm;border-bottom:1.3px solid #0f172a}
+table.c-deliv th.num,table.c-deliv td.num{text-align:right;white-space:nowrap}
+table.c-deliv td{padding:1.9mm 0;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.c-deliv td.num{font-variant-numeric:tabular-nums;color:#334155}
+table.c-deliv tr{break-inside:avoid}
+.c-disclaimer{
+  margin-top:7mm;padding:2.4mm 3.2mm;background:#f8fafc;border-left:2.4px solid var(--paper-accent);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+  font-size:7.8pt;color:#64748b;line-height:1.45;break-inside:avoid;
+}
+.c-sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:8mm;break-inside:avoid}
+.c-sign-cap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:1.4mm}
+.c-sign-strong{font-weight:700;font-size:10.4pt;color:#0f172a;margin-bottom:3mm;min-height:5mm}
+.c-sign-script{
+  font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:17pt;color:#1e293b;
+  border-bottom:1px solid #94a3b8;min-height:11mm;padding:0 2mm 1.4mm;margin-bottom:3.4mm;
+}
+.c-sign-line{border-bottom:1px solid #94a3b8;height:8.4mm;margin-bottom:1.2mm}
+.c-sign-tag{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:3mm}
+.c-foot{
+  margin-top:8mm;padding-top:2.8mm;border-top:1px solid #eef2f7;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+  font-size:7.2pt;color:#a3adbd;display:flex;justify-content:space-between;gap:6mm;
+}
+
+/* ============ upsell ============ */
+.upsell{
+  background:linear-gradient(135deg,#111c44,#1e3a8a 60%,#2547a0);
+  color:#e7edfc;border-radius:14px;padding:16px 17px;box-shadow:var(--shadow);
+}
+.upsell .kicker{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#a5b8f7;font-weight:700}
+.upsell h4{margin:6px 0 6px;font-size:15px;color:#fff;letter-spacing:-.01em}
+.upsell p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#cdd8fb}
+.upsell .price{font-weight:800;color:#fff}
+.upsell .cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  padding:9px 12px;border-radius:9px;background:#fff;color:#1e3a8a;font-weight:700;font-size:13px;
+  text-decoration:none;
+}
+.upsell .cta:hover{background:#e7edfc}
+.upsell .alt{display:block;text-align:center;margin-top:8px;font-size:11.5px;color:#a5b8f7;text-decoration:underline}
+.upsell .fine{font-size:10.5px;color:#a5b8f7;margin-top:8px;text-align:center}
+
+/* ============ content / SEO ============ */
+.content{max-width:820px;margin:40px auto 0;padding:0 22px}
+.content h2{font-size:22px;margin-top:34px}
+.content h3{font-size:16px;margin-top:22px}
+.content p,.content li{color:#334155;font-size:14.5px}
+.content ul{padding-left:20px;margin:0 0 1em}
+.content li{margin-bottom:.45em}
+.content table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13.5px}
+.content th,.content td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}
+.content th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.content .callout{
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:14px 16px;margin:18px 0;
+}
+.more-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+@media (max-width:760px){.more-links{grid-template-columns:1fr}}
+.more-links a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.more-links a:hover{border-color:#a9bbe8}
+.more-links strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.more-links span{font-size:12.5px;color:var(--muted)}
+
+/* ============ recommended tools (affiliate) ============ */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+@media (max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:7px}
+.tool h3{font-size:15px;margin:0;display:flex;align-items:center;gap:7px}
+.tool .best{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tool p{font-size:13px;margin:0;color:#475569;line-height:1.5}
+.tool .tool-link{margin-top:auto;display:inline-block;padding-top:4px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.tool .tool-link:hover{text-decoration:underline}
+.aff-badge{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+.disclosure{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:9px}
+details.faq summary{cursor:pointer;font-weight:600;font-size:14px}
+details.faq p{margin:9px 0 0;font-size:13.5px}
+
+/* ============ footer ============ */
+.site-foot{
+  margin-top:44px;border-top:1px solid var(--line);background:#fff;
+  padding:26px 22px 34px;color:var(--muted);font-size:12.5px;
+}
+.site-foot .inner{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+.site-foot a{color:var(--muted);text-decoration:none;margin-right:16px}
+.site-foot a:hover{color:var(--ink)}
+.saved{font-size:11.5px;color:var(--ok);opacity:0;transition:opacity .3s}
+.saved.show{opacity:1}
+
+/* ============ mobile tabs ============ */
+.mobile-tabs{display:none;position:sticky;top:57px;z-index:40;background:var(--bg);padding:10px 16px 4px;gap:8px}
+.mobile-tabs .mtab{
+  flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-weight:700;font-size:13px;color:var(--muted);cursor:pointer
+}
+.mobile-tabs .mtab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+@media (min-width:1081px) and (max-width:1320px){
+  .paper{width:100%;min-height:0;padding:14mm}
+  .c-meta{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:0;padding:14px}
+  .preview-wrap{position:static;margin-top:16px}
+  .paper-scroll{position:static;max-height:none;padding:10px;border-radius:12px}
+  .paper{width:100%;min-height:0;padding:20px 16px}
+  .mobile-tabs{display:flex}
+  body.view-edit .preview-wrap{display:none}
+  body.view-preview .editor{display:none}
+  .c-meta{grid-template-columns:1fr}
+  .c-sign{grid-template-columns:1fr;gap:8mm}
+  .deliv-head{display:none}
+  .deliv-row{grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfbfd}
+  .deliv-row .desc-cell{grid-column:1 / -1}
+  .deliv-row .icon-btn{justify-self:end}
+  .top-actions .btn.ghost{display:none}
+}
+
+/* ============ print ============ */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .no-print{display:none !important}
+  .layout{display:block;padding:0;max-width:none;margin:0}
+  .preview-wrap,.preview-toolbar,.upsell,.content,.site-foot,.kit-bar{display:none !important}
+  .paper-scroll{background:none;padding:0;border-radius:0;box-shadow:none;max-height:none;overflow:visible}
+  .paper{
+    width:210mm;min-height:297mm;margin:0;padding:18mm 18mm 14mm;box-shadow:none;border:0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .paper a{color:inherit;text-decoration:none}
+  .c-sec h2{break-after:avoid}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ContractDesk - Free Freelance Contract and SOW Generator",
+  "url": "https://threads-media-chuljoon2026.vercel.app/contractdesk/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free browser-based freelance contract and statement of work generator with deliverables, revision rounds, deposit, late fee, IP, confidentiality, kill fee and signature blocks, saved as PDF.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Service agreement or statement of work only",
+    "Deliverables table with target dates and revision rounds",
+    "Deposit and payment schedule, late fee and kill fee",
+    "Optional IP, confidentiality, independent contractor and liability clauses",
+    "Signature blocks for both parties",
+    "Print to PDF, works offline, data stays in the browser"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this contract generator free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every clause, the statement of work mode, the deliverables table and the PDF printout are free, with no account and no watermark." } },
+    { "@type": "Question", "name": "Is a ContractDesk document legal advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a general template written in plain English. For large contracts, work that transfers valuable IP or clients in another country, have a lawyer review the final document." } },
+    { "@type": "Question", "name": "What is the difference between a contract and a statement of work?", "acceptedAnswer": { "@type": "Answer", "text": "A service agreement sets the ongoing rules between two parties: payment, ownership, confidentiality and how either side ends the relationship. A statement of work describes one project: deliverables, dates, revisions and the fee for that project. Many freelancers use both." } },
+    { "@type": "Question", "name": "Where is my contract data stored?", "acceptedAnswer": { "@type": "Answer", "text": "Only in your browser local storage on this device. Nothing is sent to a server or uploaded anywhere." } }
+  ]
+}
+</script>
+</head>
+<body class="view-edit">
+
+<header class="topbar no-print">
+  <a class="brand" href="./">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#1e3a8a"/>
+      <path d="M9 6h10l4 4v16H9z" fill="#fff"/>
+      <path d="M18 6v5h5" fill="#bfdbfe"/>
+      <path d="M12 15h8M12 18.5h8M12 22h5" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span>ContractDesk<small>Free contract &amp; SOW maker</small></span>
+  </a>
+  <div class="top-actions">
+    <a class="btn ghost" href="/invoicedesk/">InvoiceDesk</a>
+    <button class="btn ghost" id="btnSample" type="button">Load sample</button>
+    <button class="btn ghost" id="btnNew" type="button">New document</button>
+    <button class="btn primary" id="btnPrint" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print / Save PDF
+    </button>
+  </div>
+</header>
+
+<div class="kit-bar no-print">
+  <span><strong>Signed and starting the work?</strong> The Client &amp; Invoice OS kit has the pricing sheet, change-order wording, the reminder emails and a cash-flow tracker &mdash; <strong>$14 with code LAUNCH40</strong> ($19 after).</span>
+  <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &rarr;</a>
+</div>
+
+<div class="mobile-tabs no-print">
+  <button class="mtab active" id="tabEdit" type="button">Edit</button>
+  <button class="mtab" id="tabPreview" type="button">Preview</button>
+</div>
+
+<main class="layout">
+  <!-- ================= EDITOR ================= -->
+  <section class="editor" aria-label="Contract editor">
+
+    <div class="card">
+      <h3><span class="num">1</span> Document</h3>
+      <div class="seg" role="group" aria-label="Document type">
+        <button class="seg-btn active" data-doctype="contract" type="button">Agreement + SOW</button>
+        <button class="seg-btn" data-doctype="sow" type="button">SOW only</button>
+      </div>
+      <p class="hint" id="docHint">A full freelance service agreement with the project scope inside it. Use the SOW only option when you already have a signed master agreement.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span> Contractor (you)</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="flName">Your legal name</label>
+          <input type="text" id="flName" autocomplete="name" placeholder="Alex Rivera">
+        </div>
+        <div class="field">
+          <label for="flBusiness">Business name</label>
+          <input type="text" id="flBusiness" autocomplete="organization" placeholder="Rivera Design Studio">
+        </div>
+      </div>
+      <div class="field">
+        <label for="flEmail">Email</label>
+        <input type="email" id="flEmail" placeholder="you@studio.com">
+      </div>
+      <div class="field">
+        <label for="flAddress">Business address</label>
+        <textarea id="flAddress" rows="2" placeholder="Street, city, postal code, country"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span> Client</h3>
+      <div class="field">
+        <label for="clCompany">Client company or legal name</label>
+        <input type="text" id="clCompany" placeholder="Horizon Labs Inc.">
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="clContact">Contact person</label>
+          <input type="text" id="clContact" placeholder="Priya Shah">
+        </div>
+        <div class="field">
+          <label for="clEmail">Client email</label>
+          <input type="email" id="clEmail" placeholder="priya@client.com">
+        </div>
+      </div>
+      <div class="field">
+        <label for="clAddress">Client address</label>
+        <textarea id="clAddress" rows="2" placeholder="Street, city, postal code, country"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span> Project</h3>
+      <div class="field">
+        <label for="prTitle">Project title</label>
+        <input type="text" id="prTitle" placeholder="Website redesign and design system">
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="prNumber">Reference number</label>
+          <input type="text" id="prNumber" placeholder="SOW-2026-014">
+        </div>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency"></select>
+        </div>
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="prEffective">Effective date</label>
+          <input type="date" id="prEffective">
+        </div>
+        <div class="field">
+          <label for="prStart">Start date</label>
+          <input type="date" id="prStart">
+        </div>
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="prEnd">Final handoff (optional)</label>
+          <input type="date" id="prEnd">
+        </div>
+        <div class="field">
+          <label for="prLaw">Governing law</label>
+          <input type="text" id="prLaw" placeholder="State of New York, USA">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span> Deliverables</h3>
+      <div class="deliv-head" aria-hidden="true">
+        <span>Deliverable</span><span>Target date</span><span></span>
+      </div>
+      <div id="delivBody"></div>
+      <button class="btn small add-item" id="addDeliv" type="button">+ Add deliverable</button>
+      <div class="row two" style="margin-top:10px">
+        <div class="field">
+          <label for="rounds">Revision rounds included</label>
+          <input type="number" id="rounds" step="1" min="0" placeholder="2">
+        </div>
+        <div class="field">
+          <label for="extraFee">Extra round fee</label>
+          <input type="number" id="extraFee" step="0.01" min="0" placeholder="95">
+        </div>
+      </div>
+      <p class="hint">One round means one set of consolidated written comments from the client.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span> Out of scope</h3>
+      <div class="field">
+        <label for="outScope">Work this project does not include (one per line)</label>
+        <textarea id="outScope" rows="3" placeholder="Copywriting&#10;Web development after handoff"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">7</span> Fees &amp; payment</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="totalFee">Total fee</label>
+          <input type="number" id="totalFee" step="0.01" min="0" placeholder="8500">
+        </div>
+        <div class="field">
+          <label for="depositPct">Deposit (%)</label>
+          <input type="number" id="depositPct" step="1" min="0" max="100" placeholder="50">
+        </div>
+      </div>
+      <p class="hint" id="feeHint">Deposit $4,250 on signing. Remaining $4,250 on final delivery.</p>
+      <div class="field">
+        <label for="balanceNote">When the balance is due</label>
+        <input type="text" id="balanceNote" placeholder="on final delivery">
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="termsDays">Payment terms (days)</label>
+          <input type="number" id="termsDays" step="1" min="0" placeholder="14">
+        </div>
+        <div class="field">
+          <label for="lateFeePct">Late fee (% per month)</label>
+          <input type="number" id="lateFeePct" step="0.1" min="0" placeholder="1.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">8</span> Review &amp; clauses</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="reviewDays">Review period (business days)</label>
+          <input type="number" id="reviewDays" step="1" min="0" placeholder="5">
+        </div>
+        <div class="field">
+          <label for="noticeDays">Notice to cancel (days)</label>
+          <input type="number" id="noticeDays" step="1" min="0" placeholder="7">
+        </div>
+      </div>
+      <div class="check-grid">
+        <div class="check-line"><input type="checkbox" id="clIntellectual"><label for="clIntellectual">IP transfers on payment</label></div>
+        <div class="check-line"><input type="checkbox" id="clPortfolio"><label for="clPortfolio">Portfolio rights</label></div>
+        <div class="check-line"><input type="checkbox" id="clConfidential"><label for="clConfidential">Confidentiality</label></div>
+        <div class="check-line"><input type="checkbox" id="clIndependent"><label for="clIndependent">Independent contractor</label></div>
+        <div class="check-line"><input type="checkbox" id="clKillFee"><label for="clKillFee">Termination &amp; kill fee</label></div>
+        <div class="check-line"><input type="checkbox" id="clLiability"><label for="clLiability">Liability cap</label></div>
+      </div>
+      <div class="field" style="margin-top:10px" id="killWrap">
+        <label for="killFeePct">Kill fee (% of total fee)</label>
+        <input type="number" id="killFeePct" step="1" min="0" max="100" placeholder="20">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">9</span> Signature &amp; colour</h3>
+      <div class="field">
+        <label for="signName">Your typed signature</label>
+        <input type="text" id="signName" placeholder="Alex Rivera">
+      </div>
+      <div class="field">
+        <label>Accent colour</label>
+        <div class="themes" role="group" aria-label="Accent colour">
+          <button class="swatch" type="button" data-theme="navy" style="background:#1e3a8a" aria-label="Navy" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-theme="ink" style="background:#0f172a" aria-label="Ink" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-theme="teal" style="background:#0f766e" aria-label="Teal" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-theme="crimson" style="background:#9f1239" aria-label="Crimson" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-theme="amber" style="background:#b45309" aria-label="Amber" aria-pressed="false"></button>
+        </div>
+      </div>
+      <p class="hint">Saved automatically in this browser. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <!-- ================= PREVIEW ================= -->
+  <section class="preview-wrap" aria-label="Preview">
+    <div class="preview-toolbar no-print">
+      <span class="pill">A4, 210 × 297 mm</span>
+      <span class="saved" id="savedTag">Saved</span>
+      <span>Print → “Save as PDF”</span>
+    </div>
+
+    <div class="paper-scroll">
+      <article class="paper" id="paper" aria-label="Contract preview"></article>
+    </div>
+
+    <aside class="upsell no-print" aria-label="Freelancer Client and Invoice OS">
+      <div class="kicker">The full kit, $14 with LAUNCH40</div>
+      <h4>Freelancer Client &amp; Invoice OS</h4>
+      <p>Pricing formulas, the change-order script, six payment-reminder emails and the offline cash-flow tracker. <span class="price">$14</span> <span style="text-decoration:line-through;color:#a5b8f7">$19</span> one-time with launch code <strong>LAUNCH40</strong> at checkout.</p>
+      <a class="cta" href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &mdash; $14 &rarr;</a>
+      <a class="alt" href="/invoicedesk/">Need the invoice or quote that goes with this agreement? Open InvoiceDesk</a>
+      <div class="fine">Instant download: 21-page guide, invoice tracker CSV, cash-flow dashboard. 30-day refund.</div>
+    </aside>
+  </section>
+</main>
+
+<!-- ================= CONTENT (SEO) ================= -->
+<section class="content">
+  <h1 style="font-size:26px;margin-top:10px">Free freelance contract and statement of work generator</h1>
+  <p>Put the scope, the fee and the rules in writing before the work starts. Fill in the parties, the deliverables and the payment terms on the left, and the document on the right updates as you type. Switch clauses on or off to get a full service agreement or a short statement of work, then print or save a clean PDF. No account, no email, no watermark. Your details stay in your own browser.</p>
+
+  <div class="callout">
+    <strong>How it works:</strong> choose <em>Agreement + SOW</em> for a new client or <em>SOW only</em> when a master agreement is already in place. Every clause is editable through the panel on the left. Press <em>Print / Save PDF</em> and choose “Save as PDF”. Your details are remembered next time you open the page.
+  </div>
+
+  <h2>What a freelance contract should cover</h2>
+  <ul>
+    <li><strong>Parties</strong> — the legal name of the business that pays and the business that does the work.</li>
+    <li><strong>Deliverables</strong> — what is handed over, in what format, and by which date. Specific deliverables are the whole point.</li>
+    <li><strong>Revision rounds</strong> — how many rounds are included, what one round means, and what an extra round costs.</li>
+    <li><strong>Out of scope and changes</strong> — the neighbouring work the client might assume is included, and how extra work is priced.</li>
+    <li><strong>Fee, deposit and late payments</strong> — the total, the deposit on signing, when the balance is due, and the interest charged on late invoices.</li>
+    <li><strong>Review and acceptance</strong> — how long the client has to comment, and what silence means when that window closes.</li>
+    <li><strong>Ownership and portfolio</strong> — who owns the finished work and when ownership passes (usually on full payment).</li>
+    <li><strong>Confidentiality</strong> — what stays private and for how long.</li>
+    <li><strong>Independent contractor</strong> — that you set your own hours and tools and handle your own taxes.</li>
+    <li><strong>Termination and kill fee</strong> — notice period, payment for work done, and what the client pays if the project stops halfway.</li>
+    <li><strong>Governing law and signatures</strong> — which courts decide disputes, and space for both sides to sign and date.</li>
+  </ul>
+
+  <h2>Contract vs statement of work</h2>
+  <table>
+    <thead><tr><th>Document</th><th>What it covers</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td>Service agreement</td><td>The ongoing rules: payment terms, ownership, confidentiality, termination</td><td>The first time you work with a client</td></tr>
+      <tr><td>Statement of work (SOW)</td><td>One project: deliverables, dates, revision rounds and the fee</td><td>Each new project, under a signed agreement</td></tr>
+      <tr><td>Quote or estimate</td><td>A proposed price before the work is agreed</td><td>The sales conversation, before any contract</td></tr>
+    </tbody>
+  </table>
+  <p>This generator lets you produce both: pick <strong>Agreement + SOW</strong> for a new client, or <strong>SOW only</strong> to attach to an existing agreement. To send a price before the contract, use the <a href="/invoicedesk/">free quote and invoice generator</a>.</p>
+
+  <h2>Four clauses that prevent the usual disputes</h2>
+  <h3>1. The revision cap</h3>
+  <p>Unlimited revisions turn a fixed-price project into an hourly job that you are not billing. Say how many rounds are included and define one round as a single set of consolidated comments from the client. This tool adds that sentence automatically and checks the extra-round fee into the change-order clause.</p>
+  <h3>2. The deposit and the kill fee</h3>
+  <p>A deposit filters out clients who are not ready to commit, and a kill fee pays you for the slot the project took in your calendar if it is cancelled halfway. Enter a percentage for each and the amounts are calculated for you.</p>
+  <h3>3. Ownership on full payment</h3>
+  <p>Final files should change hands when the invoice clears, not before. The IP clause reads that way by default, and keeps your own templates and tools out of the transfer.</p>
+  <h3>4. Deemed acceptance</h3>
+  <p>When a client goes quiet after delivery, the invoice should not wait forever. The review clause gives the client a set number of business days to comment and treats a silent period as acceptance.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Is this contract generator really free?</summary><p>Yes. Every clause, the SOW mode, the deliverables table, the signature blocks and the PDF export are free, with no account and no watermark on the document.</p></details>
+  <details class="faq"><summary>Is the document legal advice?</summary><p>No. ContractDesk builds a general-purpose template in plain English. For large engagements, valuable IP or clients in another country, have a lawyer read the final document before you sign.</p></details>
+  <details class="faq"><summary>Where is my data stored?</summary><p>Only in your browser's local storage on this device. Nothing is sent to a server, which is why the tool works offline and stays free.</p></details>
+  <details class="faq"><summary>Do I need both an agreement and an SOW?</summary><p>For a new client, the combined document is the safe choice: it covers the relationship and the project in one signature. For repeat clients with a master agreement already on file, use SOW only.</p></details>
+  <details class="faq"><summary>What should I put in the out of scope box?</summary><p>The neighbouring work clients usually assume is included: copywriting for a design project, stock photo licenses, printing, hosting, or support after handoff. One item per line.</p></details>
+  <details class="faq"><summary>Can I edit the document after printing it?</summary><p>Your entries stay saved in this browser, so you can reopen the page, change a field and print again. Save a PDF copy of the signed version for your records.</p></details>
+
+  <h2>More free documents from Threads Media</h2>
+  <div class="more-links">
+    <a href="/invoicedesk/"><strong>InvoiceDesk</strong><span>Free invoice and quote generator for freelancers.</span></a>
+    <a href="/receiptdesk/"><strong>ReceiptDesk</strong><span>Free receipt generator with A4 and 80 mm slip layouts.</span></a>
+    <a href="/solostack/"><strong>SoloStack</strong><span>Software comparisons with current fee numbers.</span></a>
+  </div>
+</section>
+
+<!-- ================= RECOMMENDED TOOLS (affiliate) ================= -->
+<section class="content" id="tools">
+  <h2>Recommended tools for freelancers</h2>
+  <p>This page covers the contract itself. These three cover the steps around it: sending a contract for signature with a proposal, keeping books once invoices are paid, and getting paid from another country. Each one has a free tier or a free trial, so you can test it with a single client before you pay for anything.</p>
+
+  <div class="tools">
+    <div class="tool">
+      <div class="best">Contracts &amp; e-signatures</div>
+      <h3>Bonsai <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Proposals, contracts, e-signatures and invoices in one place, when you need a client to sign online and pay by card.</p>
+      <a class="tool-link" data-aff="bonsai" href="https://www.hellobonsai.com/" target="_blank" rel="noopener">Visit Bonsai &rarr;</a>
+    </div>
+    <div class="tool">
+      <div class="best">Accounting</div>
+      <h3>FreshBooks <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Bookkeeping, expense capture and tax-ready reports for service businesses, once you have regular clients and deductions to track.</p>
+      <a class="tool-link" data-aff="freshbooks" href="https://www.freshbooks.com/" target="_blank" rel="noopener">Visit FreshBooks &rarr;</a>
+    </div>
+    <div class="tool">
+      <div class="best">Cross-border payments</div>
+      <h3>Wise <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Multi-currency accounts and transfers at the mid-market rate, with a local account number in the currency your client pays in.</p>
+      <a class="tool-link" data-aff="wise" href="https://wise.com/" target="_blank" rel="noopener">Visit Wise &rarr;</a>
+    </div>
+  </div>
+
+  <p class="disclosure">Some links on this page are affiliate links: if you open an account through one, this site may earn a commission at no extra cost to you. A tool is listed here because it answers a problem this page describes, not because of the payout, and affiliate links are labelled as such. Check each provider's current pricing on its own site.</p>
+</section>
+
+<footer class="site-foot">
+  <div class="inner">
+    <div>© <span id="year">2026</span> ContractDesk. Free freelance contract and SOW maker.</div>
+    <div>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="/invoicedesk/">InvoiceDesk</a>
+      <a href="/receiptdesk/">ReceiptDesk</a>
+      <a href="https://sellermargin.substack.com" target="_blank" rel="noopener">Newsletter</a>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="max-width:820px;margin:20px auto;padding:0 22px">This contract generator needs JavaScript. Enable it, or use the print-friendly version of any document you have already created.</p>
+</noscript>
+
+<script>
+(function () {
+  /* ===== AFFILIATE LINKS: paste the issued tracking URLs here, nothing else changes ===== */
+  var AFF = {
+    bonsai: "",
+    freshbooks: "",
+    wise: ""
+  };
+  var links = document.querySelectorAll('#tools .tool-link');
+  for (var i = 0; i < links.length; i++) {
+    var key = links[i].getAttribute('data-aff');
+    if (AFF[key]) {
+      links[i].href = AFF[key];
+      links[i].setAttribute('rel', 'sponsored noopener');
+      var badge = links[i].closest('.tool').querySelector('.aff-badge');
+      if (badge) badge.hidden = false;
+    }
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===================== CALC CORE (pure functions) ===================== */
+  var r2 = function (n) { var v = Number(n); return Math.round((v + Number.EPSILON) * 100) / 100; };
+  var toNum = function (v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
+
+  function computeFee(total, depositPct, killFeePct) {
+    var t = r2(Math.max(toNum(total), 0));
+    var pct = Math.min(Math.max(toNum(depositPct), 0), 100);
+    var deposit = r2(t * pct / 100);
+    var balance = r2(t - deposit);
+    var kill = r2(t * Math.min(Math.max(toNum(killFeePct), 0), 100) / 100);
+    return { total: t, depositPct: pct, deposit: deposit, balance: balance, killFee: kill };
+  }
+  /* ===================== END CALC CORE ===================== */
+
+  /* ===================== helpers ===================== */
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function nl(s) { return String(s == null ? '' : s).replace(/\r\n/g, '\n').replace(/\r/g, '\n'); }
+
+  function money(n, code) {
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: 'currency', currency: code || 'USD', currencyDisplay: 'narrowSymbol'
+      }).format(Number(n) || 0);
+    } catch (e) {
+      return (code || 'USD') + ' ' + (Number(n) || 0).toFixed(2);
+    }
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length !== 3) return String(iso);
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return String(iso);
+    try {
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (e) {
+      return [p[1], p[2], p[0]].join('/');
+    }
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function addDaysISO(iso, days) {
+    var p = String(iso || todayISO()).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + Number(days || 0));
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  var CURRENCIES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'NZD', 'JPY', 'KRW', 'CNY', 'HKD', 'SGD', 'TWD',
+    'INR', 'IDR', 'MYR', 'PHP', 'THB', 'VND', 'AED', 'SAR', 'ILS', 'CHF', 'SEK', 'NOK', 'DKK',
+    'PLN', 'CZK', 'HUF', 'RON', 'UAH', 'TRY', 'BRL', 'MXN', 'ZAR', 'NGN', 'KES'];
+
+  var THEMES = { navy: '#1e3a8a', ink: '#0f172a', teal: '#0f766e', crimson: '#9f1239', amber: '#b45309' };
+
+  function defaults() {
+    var t = todayISO();
+    return {
+      docType: 'contract',
+      theme: 'navy',
+      freelancer: {
+        name: 'Alex Rivera',
+        business: 'Rivera Design Studio',
+        email: 'alex@riveradesign.studio',
+        address: 'Unit 4, 118 Water Street\nBrooklyn, NY 11201, USA'
+      },
+      client: {
+        company: 'Horizon Labs Inc.',
+        contact: 'Priya Shah',
+        email: 'priya@horizonlabs.io',
+        address: '500 Market Street, Suite 900\nSan Francisco, CA 94105, USA'
+      },
+      project: {
+        title: 'Website redesign and design system',
+        number: 'SOW-2026-014',
+        effective: t,
+        start: t,
+        end: addDaysISO(t, 42),
+        law: 'New York, USA',
+        currency: 'USD'
+      },
+      deliverables: [
+        { desc: 'Discovery workshop and sitemap, up to 8 pages', due: addDaysISO(t, 7) },
+        { desc: 'High-fidelity designs for 10 pages, desktop and mobile', due: addDaysISO(t, 21) },
+        { desc: 'Component library and developer handoff notes', due: addDaysISO(t, 35) }
+      ],
+      outOfScope: 'Copywriting, photography and paid stock licenses.\nWeb development, hosting and maintenance after handoff.',
+      rounds: 2,
+      extraFee: 95,
+      fees: { total: 8500, depositPct: 50, balanceNote: 'on final delivery', termsDays: 14, lateFeePct: 1.5 },
+      reviewDays: 5,
+      clauses: { ip: true, portfolio: true, confidentiality: true, independent: true, killFee: true, killFeePct: 20, noticeDays: 7, liability: false },
+      signature: 'Alex Rivera'
+    };
+  }
+
+  var STORE_KEY = 'contractdesk.v1';
+  var state = defaults();
+  var saveTimer = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return false;
+      var base = defaults();
+      state = {
+        docType: d.docType === 'sow' ? 'sow' : 'contract',
+        theme: THEMES[d.theme] ? d.theme : 'navy',
+        freelancer: Object.assign(base.freelancer, d.freelancer || {}),
+        client: Object.assign(base.client, d.client || {}),
+        project: Object.assign(base.project, d.project || {}),
+        deliverables: Array.isArray(d.deliverables) && d.deliverables.length ? d.deliverables.map(function (x) {
+          return { desc: String(x.desc || ''), due: String(x.due || '') };
+        }) : base.deliverables,
+        outOfScope: typeof d.outOfScope === 'string' ? d.outOfScope : base.outOfScope,
+        rounds: d.rounds != null ? d.rounds : base.rounds,
+        extraFee: d.extraFee != null ? d.extraFee : base.extraFee,
+        fees: Object.assign(base.fees, d.fees || {}),
+        reviewDays: d.reviewDays != null ? d.reviewDays : base.reviewDays,
+        clauses: Object.assign(base.clauses, d.clauses || {}),
+        signature: typeof d.signature === 'string' ? d.signature : base.signature
+      };
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function save() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        var tag = $('savedTag');
+        if (tag) { tag.classList.add('show'); setTimeout(function () { tag.classList.remove('show'); }, 1200); }
+      } catch (e) { /* private mode or quota */ }
+    }, 350);
+  }
+
+  /* ===================== render: paper ===================== */
+  function renderPaper() {
+    var f = state.freelancer, c = state.client, p = state.project;
+    var cur = p.currency || 'USD';
+    var fee = computeFee(state.fees.total, state.fees.depositPct, state.clauses.killFeePct);
+    var isSow = state.docType === 'sow';
+    var cl = state.clauses;
+
+    var contractorName = esc(f.business || f.name || 'the Contractor');
+    var contractorPerson = esc(f.name || '');
+    var clientName = esc(c.company || 'the Client');
+    var clientContact = esc(c.contact || '');
+    var title = esc(p.title || 'the project');
+    var effDate = fmtDate(p.effective) || '—';
+    var startDate = fmtDate(p.start) || effDate;
+    var endDate = fmtDate(p.end);
+    var rounds = Math.max(0, Math.round(toNum(state.rounds)));
+    var reviewDays = Math.max(0, Math.round(toNum(state.reviewDays)));
+    var termsDays = Math.max(0, Math.round(toNum(state.fees.termsDays)));
+    var latePct = toNum(state.fees.lateFeePct);
+    var noticeDays = Math.max(0, Math.round(toNum(cl.noticeDays)));
+    var law = esc(p.law || '');
+    var extraFee = toNum(state.extraFee);
+
+    function addrLines(v) { return esc(nl(v || '').trim()).replace(/\n/g, ', '); }
+
+    var contractorAddr = addrLines(f.address);
+    var clientAddr = addrLines(c.address);
+
+    /* ---- deliverables table ---- */
+    var delivRows = state.deliverables.map(function (d) {
+      return '<tr><td>' + (esc(d.desc) || '<span style="color:#cbd5e1">Deliverable</span>') + '</td>' +
+        '<td class="num">' + (fmtDate(d.due) || '—') + '</td></tr>';
+    }).join('');
+
+    var delivTable = '<table class="c-deliv"><thead><tr><th>Deliverable</th><th class="num">Target date</th></tr></thead><tbody>' + delivRows + '</tbody></table>';
+
+    var revText = rounds > 0
+      ? '<p>Each deliverable includes <span class="c-strong">' + rounds + ' round' + (rounds === 1 ? '' : 's') + ' of revisions</span>. One round means one set of consolidated written comments sent by the Client. Corrections that fix a defect in the delivered work are not counted as a round.</p>'
+      : '<p>No revision rounds are included. Any change to a deliverable is handled as a change order under the clause below.</p>';
+
+    /* ---- out of scope list ---- */
+    var oosLines = nl(state.outOfScope || '').split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 0; });
+    var oosList = oosLines.length
+      ? '<p>The following work is not included in the fee:</p><ul>' + oosLines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      : '';
+    var changeText = '<p>Only the deliverables listed above are in scope. Anything not listed is out of scope.' + oosList + '</p>' +
+      '<p>Extra work, a change to a deliverable, or an additional revision round requires a written change order agreed by both parties before that work starts.' +
+      (extraFee > 0 ? ' Extra revision rounds are billed at <span class="c-strong">' + money(extraFee, cur) + ' each</span> unless the change order states a different price.' : '') + '</p>';
+
+    /* ---- fee paragraphs ---- */
+    var feeBlock = '';
+    if (fee.depositPct > 0) {
+      feeBlock += '<p>The total fee for the project is <span class="c-strong">' + money(fee.total, cur) + '</span>.</p>' +
+        '<p>A deposit of <span class="c-strong">' + fee.depositPct + '% (' + money(fee.deposit, cur) + ')</span> is payable on signing. The remaining <span class="c-strong">' + money(fee.balance, cur) + '</span> is payable ' + esc(state.fees.balanceNote || 'on completion') + '.</p>';
+    } else {
+      feeBlock += '<p>The total fee for the project is <span class="c-strong">' + money(fee.total, cur) + '</span>, payable ' + esc(state.fees.balanceNote || 'on completion') + '.</p>';
+    }
+    feeBlock += '<p>Invoices are payable within <span class="c-strong">' + termsDays + ' days</span> of the invoice date.' +
+      (latePct > 0 ? ' Late payments are charged ' + latePct + '% interest per month on the outstanding amount.' : '') + '</p>' +
+      '<p>The fee does not include third-party costs such as fonts, stock images, software licenses, hosting or printing unless a change order includes them.</p>';
+
+    /* ---- sections ---- */
+    var secs = [];
+    function sec(heading, html) { secs.push({ h: heading, b: html }); }
+
+    if (!isSow) {
+      /* 1. Parties */
+      var parties = '<p>This Service Agreement (the “Agreement”) is made on <span class="c-strong">' + effDate + '</span> between <span class="c-strong">' + contractorName + '</span>' +
+        (contractorPerson && f.business ? ' (operated by ' + contractorPerson + ')' : '') +
+        ', ' + esc(f.email || '') + (contractorAddr ? ', ' + contractorAddr : '') + ' (“Contractor”), and <span class="c-strong">' + clientName + '</span>' +
+        (clientContact ? ', attention ' + clientContact : '') + (c.email ? ', ' + esc(c.email) : '') + (clientAddr ? ', ' + clientAddr : '') + ' (“Client”), for the project and terms set out below.</p>';
+      sec('Parties', parties);
+
+      /* 2. Scope of work and deliverables */
+      sec('Scope of work and deliverables',
+        '<p>The Contractor will provide the following services and deliverables for <span class="c-strong">' + title + '</span>:</p>' + delivTable + revText + changeText);
+
+      /* 3. Timeline */
+      var timeline = '<p>The project starts on <span class="c-strong">' + startDate + '</span>' +
+        (endDate ? ' and final handoff is planned for <span class="c-strong">' + endDate + '</span>' : '') +
+        '. The dates assume the Client provides materials, access and feedback within ' + reviewDays + ' business days. When the Client is late with feedback or materials, the remaining dates move by the same number of days.</p>';
+      sec('Timeline', timeline);
+
+      /* 4. Fees and payment */
+      sec('Fees and payment', feeBlock);
+
+      /* 5. Review and acceptance */
+      var review = '<p>The Client may review each deliverable for <span class="c-strong">' + reviewDays + ' business days</span> after it is sent and must return one consolidated set of comments in writing. A deliverable is accepted when the Client approves it in writing, or when the review period ends without comments. Work that does not match the agreed description is corrected and resubmitted, and the Client gets another ' + reviewDays + ' business days to review the corrected version.</p>';
+      sec('Review and acceptance', review);
+
+      /* 6. IP + portfolio */
+      if (cl.ip || cl.portfolio) {
+        var ipHtml = '';
+        if (cl.ip) {
+          ipHtml += '<p>Ownership of the final deliverables passes to the Client when the Contractor receives <span class="c-strong">full payment</span>. Until then the Contractor keeps all rights in the work. The Contractor keeps ownership of pre-existing tools, templates, processes and know-how used to make the work, and grants the Client a non-exclusive license to use them as part of the deliverables.</p>';
+        } else {
+          ipHtml += '<p>Ownership of the work follows the parties’ main service agreement or a separate written agreement.</p>';
+        }
+        if (cl.portfolio) {
+          ipHtml += '<p>The Contractor may show the finished work in a portfolio, on its website and in case studies, unless the Client asks in writing to delay publication or to leave specific material out.</p>';
+        }
+        sec('Intellectual property and portfolio', ipHtml);
+      }
+
+      /* 7. Confidentiality */
+      if (cl.confidentiality) {
+        sec('Confidentiality', '<p>Both parties will keep the other’s non-public business information confidential and use it only for this project. This does not apply to information that is already public, is lawfully received from someone else, or must be disclosed by law. This obligation continues for two years after the project ends.</p>');
+      }
+
+      /* 8. Independent contractor */
+      if (cl.independent) {
+        sec('Independent contractor', '<p>The Contractor is an independent contractor and not an employee of the Client. The Contractor decides how, when and where the work is done, uses their own equipment, and is responsible for their own taxes, insurance and benefits. Nothing in this Agreement creates a partnership, joint venture or employment relationship.</p>');
+      }
+
+      /* 9. Termination */
+      if (cl.killFee) {
+        var killText = '<p>Either party may end this Agreement by giving <span class="c-strong">' + noticeDays + ' days’</span> written notice. If the Client ends the project after work has started, the Client pays for all work delivered up to the end date' +
+          (toNum(cl.killFeePct) > 0 ? ', plus a kill fee of <span class="c-strong">' + toNum(cl.killFeePct) + '% of the total fee (' + money(fee.killFee, cur) + ')</span>' : '') +
+          '. The deposit is non-refundable unless the Contractor ends the project without cause. If the Contractor ends the project without cause, the Contractor refunds the part of the deposit that covers work not yet carried out.</p>';
+        sec('Termination', killText);
+      }
+
+      /* 10. Liability */
+      if (cl.liability) {
+        sec('Limitation of liability', '<p>The Contractor’s total liability under this Agreement is limited to the total fee paid by the Client for the project. Neither party is liable for indirect or consequential losses, including lost profits or lost data. Nothing in this Agreement limits liability that cannot be limited by law.</p>');
+      }
+
+      /* 11. Governing law */
+      if (law) {
+        sec('Governing law', '<p>This Agreement is governed by the laws of <span class="c-strong">' + law + '</span>, and both parties submit to the exclusive jurisdiction of the courts there.</p>');
+      }
+    } else {
+      /* ---- Statement of work only ---- */
+      var sowIntro = '<p>This Statement of Work No. <span class="c-strong">' + (esc(p.number) || '—') + '</span> (the “SOW”) is made on <span class="c-strong">' + effDate + '</span> between <span class="c-strong">' + contractorName + '</span>' +
+        (contractorAddr ? ', ' + contractorAddr : '') + ' (“Contractor”) and <span class="c-strong">' + clientName + '</span>' +
+        (clientAddr ? ', ' + clientAddr : '') + ' (“Client”). It sets out the project, deliverables and fees for <span class="c-strong">' + title + '</span>. It is governed by the service agreement between the parties, and the terms of that agreement apply to this SOW' +
+        (law ? ', with disputes governed by the laws of ' + law : '') + '.</p>';
+      sec('Project and parties', sowIntro);
+      sec('Deliverables and revisions', '<p>The Contractor will deliver the following for <span class="c-strong">' + title + '</span>:</p>' + delivTable + revText + changeText);
+      sec('Timeline', '<p>The project starts on <span class="c-strong">' + startDate + '</span>' +
+        (endDate ? ' and final handoff is planned for <span class="c-strong">' + endDate + '</span>' : '') +
+        '. The dates assume the Client provides materials, access and feedback within ' + reviewDays + ' business days. When the Client is late with feedback or materials, the remaining dates move by the same number of days.</p>');
+      sec('Fees and payment', feeBlock);
+      sec('Review and acceptance', '<p>The Client may review each deliverable for <span class="c-strong">' + reviewDays + ' business days</span> after it is sent and must return one consolidated set of comments in writing. A deliverable is accepted when the Client approves it in writing, or when the review period ends without comments. Work that does not match the agreed description is corrected and resubmitted, and the Client gets another ' + reviewDays + ' business days to review the corrected version.</p>');
+    }
+
+    var secHTML = secs.map(function (s, i) {
+      return '<section class="c-sec"><h2>' + (i + 1) + '. ' + s.h + '</h2>' + s.b + '</section>';
+    }).join('');
+
+    /* ---- signatures ---- */
+    var signature = String(state.signature || '').trim();
+    var signHTML = '<div class="c-sign">' +
+      '<div>' +
+        '<div class="c-sign-cap">Signed for the Client</div>' +
+        '<div class="c-sign-strong">' + (esc(c.company) || 'Client name') + '</div>' +
+        '<div class="c-sign-line"></div><div class="c-sign-tag">By (signature)</div>' +
+        '<div class="c-sign-line"></div><div class="c-sign-tag">Name and title</div>' +
+        '<div class="c-sign-line"></div><div class="c-sign-tag">Date</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="c-sign-cap">Signed for the Contractor</div>' +
+        '<div class="c-sign-strong">' + (esc(f.business || f.name) || 'Contractor name') + '</div>' +
+        (signature ? '<div class="c-sign-script">' + esc(signature) + '</div>' : '<div class="c-sign-line"></div>') +
+        (signature ? '<div class="c-sign-tag">Signature</div>' : '<div class="c-sign-tag">By (signature)</div>') +
+        '<div class="c-sign-line"></div><div class="c-sign-tag">Name and title</div>' +
+        '<div class="c-sign-line"></div><div class="c-sign-tag">Date</div>' +
+      '</div>' +
+    '</div>';
+
+    var docTitle = isSow ? 'Statement of Work' : 'Service Agreement';
+    var metaHTML = '<div class="c-meta">' +
+      '<div><span>Between</span><strong>' + (esc(f.business || f.name) || 'Contractor') + ' and ' + (esc(c.company) || 'Client') + '</strong></div>' +
+      '<div><span>Project</span><strong>' + title + '</strong></div>' +
+      '<div><span>Reference</span><strong>' + (esc(p.number) || '—') + '</strong></div>' +
+      '<div><span>Effective date</span><strong>' + effDate + '</strong></div>' +
+    '</div>';
+
+    var disclaimer = '<div class="c-disclaimer">This document was built from a general template with ContractDesk. It is not legal advice. For large engagements, valuable intellectual property or cross-border work, have a qualified lawyer review the final version before signing.</div>';
+
+    var html = '' +
+      '<div class="c-top"><div><strong>' + (esc(f.business || f.name) || 'Your business') + '</strong>' + (f.email ? ' &nbsp; ' + esc(f.email) : '') + '</div><div>Ref. ' + (esc(p.number) || '—') + '</div></div>' +
+      '<h1 class="c-title">' + docTitle + '</h1>' +
+      '<div class="c-subtitle">' + (isSow ? 'Statement of Work No. ' + (esc(p.number) || '') : 'Independent contractor agreement') + '</div>' +
+      '<hr class="c-rule">' +
+      metaHTML +
+      secHTML +
+      '<div style="break-inside:avoid"><p style="margin:0 0 1mm;font-weight:700">Signed by the parties:</p>' + signHTML + '</div>' +
+      disclaimer +
+      '<div class="c-foot"><span>' + docTitle + ', ' + (esc(p.number) || '') + '</span><span>Made with ContractDesk</span></div>';
+
+    var paper = $('paper');
+    if (paper) paper.innerHTML = html;
+
+    /* editor hint under the fee fields */
+    var fh = $('feeHint');
+    if (fh) {
+      fh.textContent = fee.depositPct > 0
+        ? 'Deposit ' + money(fee.deposit, cur) + ' on signing. Remaining ' + money(fee.balance, cur) + ' ' + (state.fees.balanceNote || 'on completion') + '.'
+        : 'No deposit. Full fee ' + money(fee.total, cur) + ' ' + (state.fees.balanceNote || 'on completion') + '.';
+    }
+  }
+
+  /* ===================== render: editor <-> state ===================== */
+  function fillEditor() {
+    $('flName').value = state.freelancer.name || '';
+    $('flBusiness').value = state.freelancer.business || '';
+    $('flEmail').value = state.freelancer.email || '';
+    $('flAddress').value = state.freelancer.address || '';
+    $('clCompany').value = state.client.company || '';
+    $('clContact').value = state.client.contact || '';
+    $('clEmail').value = state.client.email || '';
+    $('clAddress').value = state.client.address || '';
+
+    $('prTitle').value = state.project.title || '';
+    $('prNumber').value = state.project.number || '';
+    $('prEffective').value = state.project.effective || '';
+    $('prStart').value = state.project.start || '';
+    $('prEnd').value = state.project.end || '';
+    $('prLaw').value = state.project.law || '';
+
+    $('rounds').value = state.rounds === '' ? '' : state.rounds;
+    $('extraFee').value = state.extraFee === '' ? '' : state.extraFee;
+    $('outScope').value = state.outOfScope || '';
+    $('totalFee').value = state.fees.total === '' ? '' : state.fees.total;
+    $('depositPct').value = state.fees.depositPct === '' ? '' : state.fees.depositPct;
+    $('balanceNote').value = state.fees.balanceNote || '';
+    $('termsDays').value = state.fees.termsDays === '' ? '' : state.fees.termsDays;
+    $('lateFeePct').value = state.fees.lateFeePct === '' ? '' : state.fees.lateFeePct;
+    $('reviewDays').value = state.reviewDays === '' ? '' : state.reviewDays;
+    $('noticeDays').value = state.clauses.noticeDays === '' ? '' : state.clauses.noticeDays;
+    $('killFeePct').value = state.clauses.killFeePct === '' ? '' : state.clauses.killFeePct;
+
+    $('clIntellectual').checked = !!state.clauses.ip;
+    $('clPortfolio').checked = !!state.clauses.portfolio;
+    $('clConfidential').checked = !!state.clauses.confidentiality;
+    $('clIndependent').checked = !!state.clauses.independent;
+    $('clKillFee').checked = !!state.clauses.killFee;
+    $('clLiability').checked = !!state.clauses.liability;
+
+    $('signName').value = state.signature || '';
+
+    document.querySelectorAll('.seg-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.doctype === state.docType);
+    });
+    document.querySelectorAll('.swatch').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme));
+    });
+
+    applyTheme();
+    updateDocCopy();
+    renderDeliverables();
+  }
+
+  function renderDeliverables() {
+    var body = $('delivBody');
+    if (!body) return;
+    body.innerHTML = state.deliverables.map(function (d, i) {
+      return '<div class="deliv-row" data-i="' + i + '">' +
+        '<div class="desc-cell"><input type="text" data-field="desc" aria-label="Deliverable ' + (i + 1) + '" value="' + esc(d.desc) + '" placeholder="What will you hand over?"></div>' +
+        '<div><input type="date" data-field="due" aria-label="Deliverable ' + (i + 1) + ' target date" value="' + esc(d.due) + '"></div>' +
+        '<button class="icon-btn" type="button" data-remove aria-label="Remove deliverable ' + (i + 1) + '">×</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function applyTheme() {
+    var c = THEMES[state.theme] || THEMES.navy;
+    document.documentElement.style.setProperty('--paper-accent', c);
+  }
+
+  function updateDocCopy() {
+    var hint = $('docHint');
+    if (hint) {
+      hint.textContent = state.docType === 'sow'
+        ? 'A short statement of work for one project, meant to sit under a signed master agreement.'
+        : 'A full freelance service agreement with the project scope inside it. Use the SOW only option when you already have a signed master agreement.';
+    }
+    var killWrap = $('killWrap');
+    if (killWrap) killWrap.style.display = state.clauses.killFee ? 'block' : 'none';
+  }
+
+  function collect() {
+    state.freelancer.name = $('flName').value;
+    state.freelancer.business = $('flBusiness').value;
+    state.freelancer.email = $('flEmail').value;
+    state.freelancer.address = $('flAddress').value;
+    state.client.company = $('clCompany').value;
+    state.client.contact = $('clContact').value;
+    state.client.email = $('clEmail').value;
+    state.client.address = $('clAddress').value;
+
+    state.project.title = $('prTitle').value;
+    state.project.number = $('prNumber').value;
+    state.project.effective = $('prEffective').value;
+    state.project.start = $('prStart').value;
+    state.project.end = $('prEnd').value;
+    state.project.law = $('prLaw').value;
+    state.project.currency = $('currency').value || 'USD';
+
+    state.rounds = $('rounds').value;
+    state.extraFee = $('extraFee').value;
+    state.outOfScope = $('outScope').value;
+    state.fees.total = $('totalFee').value;
+    state.fees.depositPct = $('depositPct').value;
+    state.fees.balanceNote = $('balanceNote').value;
+    state.fees.termsDays = $('termsDays').value;
+    state.fees.lateFeePct = $('lateFeePct').value;
+    state.reviewDays = $('reviewDays').value;
+    state.clauses.noticeDays = $('noticeDays').value;
+    state.clauses.killFeePct = $('killFeePct').value;
+
+    state.clauses.ip = $('clIntellectual').checked;
+    state.clauses.portfolio = $('clPortfolio').checked;
+    state.clauses.confidentiality = $('clConfidential').checked;
+    state.clauses.independent = $('clIndependent').checked;
+    state.clauses.killFee = $('clKillFee').checked;
+    state.clauses.liability = $('clLiability').checked;
+    state.signature = $('signName').value;
+
+    var rows = document.querySelectorAll('.deliv-row');
+    var list = [];
+    rows.forEach(function (row) {
+      list.push({
+        desc: row.querySelector('[data-field="desc"]').value,
+        due: row.querySelector('[data-field="due"]').value
+      });
+    });
+    if (list.length) state.deliverables = list;
+  }
+
+  function refresh() {
+    collect();
+    updateDocCopy();
+    renderPaper();
+    save();
+  }
+
+  function initCurrency() {
+    var sel = $('currency');
+    sel.innerHTML = CURRENCIES.map(function (c) {
+      return '<option value="' + c + '">' + c + '</option>';
+    }).join('');
+    sel.value = CURRENCIES.indexOf(state.project.currency) >= 0 ? state.project.currency : 'USD';
+  }
+
+  /* ===================== events ===================== */
+  function bind() {
+    document.querySelectorAll('.seg-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.docType = btn.dataset.doctype;
+        document.querySelectorAll('.seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        updateDocCopy();
+        renderPaper();
+        save();
+      });
+    });
+
+    document.querySelectorAll('.swatch').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.theme = btn.dataset.theme;
+        document.querySelectorAll('.swatch').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        applyTheme();
+        save();
+      });
+    });
+
+    var editor = document.querySelector('.editor');
+    editor.addEventListener('input', function () { refresh(); });
+    editor.addEventListener('change', function () { refresh(); });
+
+    $('addDeliv').addEventListener('click', function () {
+      collect();
+      state.deliverables.push({ desc: '', due: '' });
+      renderDeliverables();
+      renderPaper();
+      save();
+      var rows = document.querySelectorAll('.deliv-row');
+      var last = rows[rows.length - 1];
+      if (last) last.querySelector('[data-field="desc"]').focus();
+    });
+
+    $('delivBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-remove]');
+      if (!btn) return;
+      var row = btn.closest('.deliv-row');
+      var idx = Number(row.dataset.i);
+      collect();
+      state.deliverables.splice(idx, 1);
+      if (!state.deliverables.length) state.deliverables.push({ desc: '', due: '' });
+      renderDeliverables();
+      renderPaper();
+      save();
+    });
+
+    $('btnPrint').addEventListener('click', function () {
+      collect();
+      renderPaper();
+      setTimeout(function () { window.print(); }, 60);
+    });
+
+    $('btnNew').addEventListener('click', function () {
+      if (!window.confirm('Start a new, empty document? The current one will be cleared from this browser.')) return;
+      collect();
+      var next = nextNumber(state.project.number);
+      var base = defaults();
+      state.client = { company: '', contact: '', email: '', address: '' };
+      state.project = { title: '', number: next, effective: todayISO(), start: todayISO(), end: '', law: state.project.law || '', currency: state.project.currency || 'USD' };
+      state.deliverables = [{ desc: '', due: '' }];
+      state.outOfScope = '';
+      state.fees = { total: '', depositPct: '', balanceNote: 'on final delivery', termsDays: 14, lateFeePct: 1.5 };
+      state.signature = state.freelancer.name || '';
+      fillEditor();
+      renderPaper();
+      save();
+      document.body.classList.add('view-edit');
+    });
+
+    $('btnSample').addEventListener('click', function () {
+      if (!window.confirm('Load the sample document? This replaces what is on screen.')) return;
+      state = defaults();
+      fillEditor();
+      renderPaper();
+      save();
+    });
+
+    var tabEdit = $('tabEdit'), tabPreview = $('tabPreview');
+    tabEdit.addEventListener('click', function () {
+      document.body.classList.add('view-edit');
+      document.body.classList.remove('view-preview');
+      tabEdit.classList.add('active'); tabPreview.classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    tabPreview.addEventListener('click', function () {
+      document.body.classList.add('view-preview');
+      document.body.classList.remove('view-edit');
+      tabPreview.classList.add('active'); tabEdit.classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') {
+        collect();
+        renderPaper();
+      }
+    });
+  }
+
+  function nextNumber(current) {
+    var s = String(current || '');
+    var m = s.match(/(\d+)(\D*)$/);
+    if (!m) return 'SOW-' + new Date().getFullYear() + '-001';
+    var digits = m[1];
+    var nextVal = String(Number(digits) + 1).padStart(digits.length, '0');
+    return s.slice(0, m.index) + nextVal + m[2];
+  }
+
+  /* ===================== boot ===================== */
+  try { load(); } catch (e) { state = defaults(); }
+
+  initCurrency();
+  fillEditor();
+  renderPaper();
+  bind();
+  $('year').textContent = String(new Date().getFullYear());
+
+  window.ContractDesk = { computeFee: computeFee, money: money, r2: r2 };
+}());
+</script>
+</body>
+</html>

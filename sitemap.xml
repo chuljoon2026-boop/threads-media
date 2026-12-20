@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Home -->
-  <url><loc>https://threads-media-chuljoon2026.vercel.app/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
 
   <!-- Free tools -->
-  <url><loc>https://threads-media-chuljoon2026.vercel.app/invoicedesk/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/invoicedesk/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/receiptdesk/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/receiptdesk/privacy.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/receiptdesk/terms.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/contractdesk/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/contractdesk/privacy.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
+  <url><loc>https://threads-media-chuljoon2026.vercel.app/contractdesk/terms.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
   <url><loc>https://threads-media-chuljoon2026.vercel.app/sellermargin/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
   <url><loc>https://threads-media-chuljoon2026.vercel.app/sellermargin-companion/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
   <url><loc>https://threads-media-chuljoon2026.vercel.app/sellermargin-companion/panel.html</loc><lastmod>2026-12-15</lastmod><priority>0.5</priority></url>

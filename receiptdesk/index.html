@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Receipt Generator — Make a Payment Receipt in 60 Seconds | ReceiptDesk</title>
+<meta name="description" content="Free receipt generator for small businesses and freelancers. Add items, tax and discount, pick a payment method, choose a full-page or 80mm slip receipt, then print or save as PDF. No signup, works offline in your browser.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="Free Receipt Generator — ReceiptDesk">
+<meta property="og:description" content="Make a clean payment receipt in 60 seconds. Tax, discount, payment method, PAID stamp and a thermal slip option. Print to PDF instantly. 100% free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://threads-media-chuljoon2026.vercel.app/receiptdesk/">
+<meta property="og:site_name" content="ReceiptDesk">
+<link rel="canonical" href="https://threads-media-chuljoon2026.vercel.app/receiptdesk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 7h14v18l-2.3-1.6L18.4 25 16 23.4 13.6 25l-2.3-1.6L9 25z' fill='white'/%3E%3Cpath d='M12.5 12h7M12.5 15.5h7M12.5 19h4' stroke='%230f766e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ============ design tokens ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f2f5f5;
+  --panel:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e7e8;
+  --accent:#0f766e;
+  --accent-soft:#e4f3f1;
+  --accent-ink:#115e59;
+  --ok:#0f766e;
+  --warn:#b45309;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 30px rgba(15,23,42,.06);
+  --paper-accent:#0f766e;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0 0 .5em;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ============ top bar ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 22px;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px;color:var(--ink);text-decoration:none}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.brand svg{flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);cursor:pointer;font-weight:600;font-size:13.5px;
+  transition:transform .06s ease, box-shadow .15s ease, background .15s ease;
+  text-decoration:none;
+}
+.btn:hover{background:#fafafa}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.28)}
+.btn.primary:hover{background:var(--accent-ink)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#e9efef;color:var(--ink)}
+.btn.small{padding:6px 10px;font-size:12.5px;border-radius:8px}
+
+/* ============ layout ============ */
+.layout{
+  display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);
+  gap:26px;max-width:1480px;margin:0 auto;padding:22px;
+  align-items:start;
+}
+.editor{display:flex;flex-direction:column;gap:12px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 16px 14px;box-shadow:var(--shadow);
+}
+.card > h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h3 .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:var(--accent-soft);
+  color:var(--accent);font-size:11px;font-weight:700;letter-spacing:0;
+}
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px;letter-spacing:.01em}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;padding:8px 10px;border:1px solid #d5dde0;border-radius:9px;
+  background:#fff;color:var(--ink);font:inherit;font-size:13.5px;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.12)
+}
+textarea{resize:vertical;min-height:64px;line-height:1.45}
+.row{display:grid;gap:10px}
+.row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+.seg{display:flex;background:#e9eff0;border-radius:10px;padding:3px;gap:3px}
+.kit-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:9px 16px;background:#e2f4f1;border-bottom:1px solid #b7e2dc;color:#134e4a;font-size:12.5px;line-height:1.45}
+.kit-bar strong{color:#0f3d3a}
+.kit-bar a{white-space:nowrap;font-weight:800;color:#fff;background:#0f766e;border-radius:999px;padding:5px 13px;text-decoration:none}
+.kit-bar a:hover{background:#115e59}
+.seg-btn{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.seg-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.themes{display:flex;gap:8px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch[aria-pressed=true]{border-color:#0f172a;box-shadow:0 0 0 3px #fff inset}
+
+/* ============ items ============ */
+.items-head,.item-row{
+  display:grid;grid-template-columns:1fr 62px 92px 84px 28px;gap:6px;align-items:center;
+}
+.items-head{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 2px 6px}
+.items-head span:nth-child(2),.items-head span:nth-child(3),.items-head span:nth-child(4){text-align:right}
+.item-row{margin-bottom:6px}
+.item-row input{padding:8px 8px;font-size:13px}
+.item-row input[type=number]{text-align:right}
+.item-amount{font-size:13px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);font-weight:600}
+.icon-btn{
+  width:26px;height:26px;border-radius:7px;border:1px solid transparent;background:transparent;
+  color:#98a2b3;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center
+}
+.icon-btn:hover{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.add-item{margin-top:4px}
+.check-line{display:flex;align-items:center;gap:8px;margin-top:8px}
+.check-line input{width:16px;height:16px}
+.check-line label{margin:0;font-size:12.5px;color:var(--ink);font-weight:500}
+
+/* ============ preview ============ */
+.preview-wrap{display:flex;flex-direction:column;gap:14px}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}
+.preview-toolbar .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:600}
+.paper-scroll{
+  position:sticky;top:74px;
+  background:#dce2e3;border-radius:16px;padding:18px;overflow:auto;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.08);
+  max-height:calc(100vh - 290px);
+}
+
+/* ============ the document (screen + print) ============ */
+.paper{
+  width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#111827;
+  padding:15mm 15mm 12mm;font-size:10.4pt;line-height:1.45;
+  box-shadow:0 12px 34px rgba(15,23,42,.22);
+  position:relative;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.paper *{box-sizing:border-box}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16mm}
+.p-logo{max-width:52mm;max-height:20mm;object-fit:contain;display:block;margin-bottom:3mm}
+.p-biz-name{font-size:15pt;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:#0f172a}
+.p-biz-lines{margin-top:1.6mm;font-size:8.6pt;color:#475569;line-height:1.5;white-space:pre-line}
+.p-doc{text-align:right;flex:0 0 auto}
+.p-doc-title{
+  font-size:22pt;font-weight:800;letter-spacing:.1em;line-height:1;
+  color:var(--paper-accent);text-transform:uppercase;
+}
+.p-doc-num{margin-top:2mm;font-size:9.4pt;color:#475569;font-variant-numeric:tabular-nums}
+.p-stamp{
+  display:inline-block;margin-top:3.4mm;padding:1.1mm 3.4mm;
+  border:2.2px solid var(--paper-accent);color:var(--paper-accent);
+  font-weight:800;letter-spacing:.2em;font-size:9pt;border-radius:1.4mm;
+  transform:rotate(-5deg);
+}
+.p-rule{height:2.2px;background:var(--paper-accent);border:0;margin:6mm 0 5mm;border-radius:2px;opacity:.9}
+.p-grid3{display:grid;grid-template-columns:1.15fr .85fr .95fr;gap:6mm;margin-bottom:7mm}
+.p-label{font-size:7.4pt;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#94a3b8;margin-bottom:1.4mm}
+.p-strong{font-weight:700;font-size:11pt;color:#0f172a}
+.p-lines{font-size:8.8pt;color:#475569;white-space:pre-line;line-height:1.5;margin-top:1mm}
+.p-amount-box{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:2.5mm;padding:4mm;
+  text-align:right;
+}
+.p-amount{font-size:17pt;font-weight:800;letter-spacing:-.02em;color:var(--paper-accent);font-variant-numeric:tabular-nums;line-height:1.15}
+.p-amount-sub{font-size:7.6pt;color:#94a3b8;margin-top:.6mm;letter-spacing:.08em;text-transform:uppercase}
+
+table.p-items{width:100%;border-collapse:collapse;margin-bottom:5mm}
+table.p-items thead{display:table-header-group}
+table.p-items th{
+  font-size:7.4pt;letter-spacing:.09em;text-transform:uppercase;color:#64748b;
+  text-align:left;padding:0 0 2.2mm;border-bottom:1.4px solid #0f172a;
+}
+table.p-items th.num,table.p-items td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.p-items td{padding:2.6mm 0;border-bottom:1px solid #eef2f7;font-size:9.2pt;vertical-align:top}
+table.p-items td.desc{color:#1f2937;padding-right:4mm}
+table.p-items tr{break-inside:avoid}
+
+.p-bottom{display:grid;grid-template-columns:1.25fr 1fr;gap:8mm;break-inside:avoid}
+.p-pay{margin-bottom:4mm}
+.p-pay:last-child{margin-bottom:0}
+.p-totals table{width:100%;border-collapse:collapse;font-size:9.2pt}
+.p-totals td{padding:1.9mm 0;color:#475569}
+.p-totals td.val{text-align:right;font-variant-numeric:tabular-nums;color:#0f172a;white-space:nowrap}
+.p-totals tr.disc td.val{color:var(--ok)}
+.p-totals tr.total td{border-top:1.4px solid #0f172a;padding-top:2.6mm;font-size:10.6pt;font-weight:700;color:#0f172a}
+.p-totals tr.paid td.val{color:#0f172a}
+.p-totals tr.balance td{border-top:1px solid #cbd5e1;padding-top:2.4mm;font-weight:700;color:var(--paper-accent);font-size:10.2pt}
+.p-totals tr.sub td.val{color:#64748b}
+.p-sign-row{display:flex;justify-content:flex-end;gap:12mm;margin-top:7mm;break-inside:avoid}
+.p-sign-inner{min-width:52mm;text-align:center}
+.p-sign-name{
+  font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:17pt;color:#1e293b;
+  border-bottom:1px solid #cbd5e1;padding:0 4mm 1.6mm;min-height:11mm;
+}
+.p-sign-blank{border-bottom:1px solid #cbd5e1;min-height:11mm}
+.p-sign-cap{font-size:7.4pt;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-top:1.6mm}
+.p-foot{
+  margin-top:8mm;padding-top:3mm;border-top:1px solid #eef2f7;
+  font-size:7.4pt;color:#a3adbd;display:flex;justify-content:space-between;gap:6mm;
+}
+.p-empty{color:#cbd5e1;font-style:italic}
+
+/* ============ 80 mm thermal slip ============ */
+.paper.slip{
+  width:80mm;min-height:0;padding:7mm 6mm 8mm;
+  font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+  font-size:8.4pt;line-height:1.5;color:#111;
+  box-shadow:0 12px 34px rgba(15,23,42,.22);
+}
+.paper.slip .s-head{text-align:center;margin-bottom:3mm}
+.paper.slip .s-logo{max-width:34mm;max-height:14mm;object-fit:contain;display:block;margin:0 auto 2mm}
+.paper.slip .s-biz{font-weight:800;font-size:10pt;letter-spacing:.04em;text-transform:uppercase;line-height:1.25}
+.paper.slip .s-sub{font-size:7.6pt;color:#374151;white-space:pre-line;line-height:1.45;margin-top:.8mm}
+.paper.slip .s-rule{border-top:1px dashed #6b7280;margin:2.6mm 0}
+.paper.slip .s-row{display:flex;justify-content:space-between;gap:4mm;font-size:8.4pt}
+.paper.slip .s-row span:last-child{text-align:right;white-space:nowrap}
+.paper.slip .s-item{margin-bottom:2.2mm}
+.paper.slip .s-item-desc{white-space:pre-line}
+.paper.slip .s-item-line{display:flex;justify-content:space-between;gap:4mm;color:#374151;font-size:7.8pt}
+.paper.slip .s-total{font-weight:800;font-size:9.6pt}
+.paper.slip .s-paids{text-align:center;font-weight:800;letter-spacing:.22em;margin:2.4mm 0 1mm;font-size:10pt}
+.paper.slip .s-thanks{text-align:center;font-size:7.8pt;color:#374151;white-space:pre-line;margin-top:2mm}
+.paper.slip .s-foot{text-align:center;font-size:7pt;color:#6b7280;margin-top:3mm;letter-spacing:.06em}
+
+/* ============ upsell ============ */
+.upsell{
+  background:linear-gradient(135deg,#0b3b38,#0f766e 60%,#14857c);
+  color:#e6fbf8;border-radius:14px;padding:16px 17px;box-shadow:var(--shadow);
+}
+.upsell .kicker{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#99f6e4;font-weight:700}
+.upsell h4{margin:6px 0 6px;font-size:15px;color:#fff;letter-spacing:-.01em}
+.upsell p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#ccfbf1}
+.upsell .price{font-weight:800;color:#fff}
+.upsell .cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  padding:9px 12px;border-radius:9px;background:#fff;color:#115e59;font-weight:700;font-size:13px;
+  text-decoration:none;
+}
+.upsell .cta:hover{background:#e6fbf8}
+.upsell .alt{display:block;text-align:center;margin-top:8px;font-size:11.5px;color:#99f6e4;text-decoration:underline}
+.upsell .fine{font-size:10.5px;color:#99f6e4;margin-top:8px;text-align:center}
+
+/* ============ content / SEO ============ */
+.content{max-width:820px;margin:40px auto 0;padding:0 22px}
+.content h2{font-size:22px;margin-top:34px}
+.content h3{font-size:16px;margin-top:22px}
+.content p,.content li{color:#334155;font-size:14.5px}
+.content ul{padding-left:20px;margin:0 0 1em}
+.content li{margin-bottom:.45em}
+.content table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13.5px}
+.content th,.content td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}
+.content th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.content .callout{
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:14px 16px;margin:18px 0;
+}
+.more-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+@media (max-width:760px){.more-links{grid-template-columns:1fr}}
+.more-links a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.more-links a:hover{border-color:#9fd6cf}
+.more-links strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.more-links span{font-size:12.5px;color:var(--muted)}
+
+/* ============ recommended tools (affiliate) ============ */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+@media (max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:7px}
+.tool h3{font-size:15px;margin:0;display:flex;align-items:center;gap:7px}
+.tool .best{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tool p{font-size:13px;margin:0;color:#475569;line-height:1.5}
+.tool .tool-link{margin-top:auto;display:inline-block;padding-top:4px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.tool .tool-link:hover{text-decoration:underline}
+.aff-badge{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+.disclosure{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:9px}
+details.faq summary{cursor:pointer;font-weight:600;font-size:14px}
+details.faq p{margin:9px 0 0;font-size:13.5px}
+
+/* ============ footer ============ */
+.site-foot{
+  margin-top:44px;border-top:1px solid var(--line);background:#fff;
+  padding:26px 22px 34px;color:var(--muted);font-size:12.5px;
+}
+.site-foot .inner{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+.site-foot a{color:var(--muted);text-decoration:none;margin-right:16px}
+.site-foot a:hover{color:var(--ink)}
+.saved{font-size:11.5px;color:var(--ok);opacity:0;transition:opacity .3s}
+.saved.show{opacity:1}
+
+/* ============ mobile tabs ============ */
+.mobile-tabs{display:none;position:sticky;top:57px;z-index:40;background:var(--bg);padding:10px 16px 4px;gap:8px}
+.mobile-tabs .mtab{
+  flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-weight:700;font-size:13px;color:var(--muted);cursor:pointer
+}
+.mobile-tabs .mtab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+@media (min-width:1081px) and (max-width:1320px){
+  .paper{width:100%;min-height:0;padding:14mm}
+  .paper.slip{width:80mm;padding:7mm 6mm 8mm}
+  .p-grid3{grid-template-columns:1.1fr .9fr 1fr}
+}
+
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;gap:0;padding:14px}
+  .preview-wrap{position:static;margin-top:16px}
+  .paper-scroll{position:static;max-height:none;padding:10px;border-radius:12px}
+  .paper{width:100%;min-height:0;padding:18px 16px}
+  .paper.slip{width:100%;max-width:320px;padding:18px 16px}
+  .mobile-tabs{display:flex}
+  body.view-edit .preview-wrap{display:none}
+  body.view-preview .editor{display:none}
+  .p-grid3{grid-template-columns:1fr 1fr;gap:10px}
+  .p-amount-box{grid-column:1 / -1;text-align:left}
+  .p-bottom{grid-template-columns:1fr}
+  .items-head{display:none}
+  .item-row{grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfbfd}
+  .item-row .desc-cell{grid-column:1 / -1}
+  .item-row .amount-cell{grid-column:1 / 2;align-self:center}
+  .item-row .icon-btn{justify-self:end}
+  .top-actions .btn.ghost{display:none}
+}
+
+/* ============ print ============ */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .no-print{display:none !important}
+  .layout{display:block;padding:0;max-width:none;margin:0}
+  .preview-wrap,.preview-toolbar,.upsell,.content,.site-foot,.kit-bar{display:none !important}
+  .paper-scroll{background:none;padding:0;border-radius:0;box-shadow:none;max-height:none;overflow:visible}
+  .paper{
+    width:210mm;min-height:297mm;margin:0;padding:15mm 15mm 12mm;box-shadow:none;border:0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .paper.slip{
+    width:76mm;min-height:0;margin:0;padding:4mm 3mm 6mm;box-shadow:none;border:0;
+  }
+  .paper a{color:inherit;text-decoration:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ReceiptDesk - Free Receipt Generator",
+  "url": "https://threads-media-chuljoon2026.vercel.app/receiptdesk/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free browser-based receipt generator with items, tax, discount, payment method, PAID stamp, 30+ currencies and a full page or 80mm thermal slip layout, saved as PDF.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Full-page A4 receipt or 80 mm thermal slip",
+    "Automatic subtotal, discount, tax and change due",
+    "Payment method, reference number and PAID stamp",
+    "30+ currencies with local formatting",
+    "Logo, typed signature and optional customer signature line",
+    "Print to PDF, works offline, data stays in the browser"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this receipt generator really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free and unlimited: items, tax, discount, payment method, PAID stamp, slip layout, logo, signature and PDF export. No account and no watermark on the document." } },
+    { "@type": "Question", "name": "Where is my receipt data stored?", "acceptedAnswer": { "@type": "Answer", "text": "Only in your browser local storage on this device. Nothing is sent to a server, which is why the tool works offline and stays free." } },
+    { "@type": "Question", "name": "What is the difference between a receipt and an invoice?", "acceptedAnswer": { "@type": "Answer", "text": "An invoice asks for payment before it arrives. A receipt proves that money has already been paid. Issue the invoice first, then give a receipt once the payment clears." } },
+    { "@type": "Question", "name": "Can I print an 80 mm thermal slip receipt?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch the receipt style to 80 mm thermal slip and press Print. The slip uses a monospace layout, dashed rules and a narrow page size set for register paper." } }
+  ]
+}
+</script>
+</head>
+<body class="view-edit">
+
+<header class="topbar no-print">
+  <a class="brand" href="./">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#0f766e"/>
+      <path d="M9 7h14v18l-2.3-1.6L18.4 25 16 23.4 13.6 25l-2.3-1.6L9 25z" fill="#fff"/>
+      <path d="M12.5 12h7M12.5 15.5h7M12.5 19h4" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span>ReceiptDesk<small>Free receipt maker</small></span>
+  </a>
+  <div class="top-actions">
+    <a class="btn ghost" href="/invoicedesk/">InvoiceDesk</a>
+    <button class="btn ghost" id="btnSample" type="button">Load sample</button>
+    <button class="btn ghost" id="btnNew" type="button">New receipt</button>
+    <button class="btn primary" id="btnPrint" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print / Save PDF
+    </button>
+  </div>
+</header>
+
+<div class="kit-bar no-print">
+  <span><strong>Paid and moving on to the next job?</strong> The Client &amp; Invoice OS kit has the pricing sheet, contract clauses and the payment-reminder emails &mdash; <strong>$14 with code LAUNCH40</strong> ($19 after).</span>
+  <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &rarr;</a>
+</div>
+
+<div class="mobile-tabs no-print">
+  <button class="mtab active" id="tabEdit" type="button">Edit</button>
+  <button class="mtab" id="tabPreview" type="button">Preview</button>
+</div>
+
+<main class="layout">
+  <!-- ================= EDITOR ================= -->
+  <section class="editor" aria-label="Receipt editor">
+
+    <div class="card">
+      <h3><span class="num">1</span> Receipt</h3>
+      <div class="field">
+        <label for="receiptType">Receipt type</label>
+        <select id="receiptType">
+          <option value="Payment receipt">Payment receipt</option>
+          <option value="Sales receipt">Sales receipt</option>
+          <option value="Service receipt">Service receipt</option>
+          <option value="Rent receipt">Rent receipt</option>
+          <option value="Deposit receipt">Deposit receipt</option>
+          <option value="Donation receipt">Donation receipt</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Style</label>
+        <div class="seg" role="group" aria-label="Receipt style">
+          <button class="seg-btn active" data-style="full" type="button">Full page (A4)</button>
+          <button class="seg-btn" data-style="slip" type="button">80 mm thermal slip</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span> Your business</h3>
+      <div class="field">
+        <label for="fromName">Business or your name</label>
+        <input type="text" id="fromName" autocomplete="organization" placeholder="Juniper Row Ceramics">
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="fromEmail">Email</label>
+          <input type="email" id="fromEmail" autocomplete="email" placeholder="orders@yourshop.com">
+        </div>
+        <div class="field">
+          <label for="fromPhone">Phone</label>
+          <input type="tel" id="fromPhone" autocomplete="tel" placeholder="+1 503 555 0177">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fromAddress">Address</label>
+        <textarea id="fromAddress" rows="2" placeholder="Street, city, postal code, country"></textarea>
+      </div>
+      <div class="field">
+        <label for="fromTax">Tax ID (optional)</label>
+        <input type="text" id="fromTax" placeholder="VAT / EIN / GST number">
+      </div>
+      <div class="field">
+        <label for="logoInput">Logo (optional, stays in your browser)</label>
+        <input type="file" id="logoInput" accept="image/*">
+        <div class="hint" id="logoHint" style="display:none">
+          Logo added. <button class="btn small" type="button" id="logoRemove">Remove logo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span> Received from</h3>
+      <div class="field">
+        <label for="toName">Customer name</label>
+        <input type="text" id="toName" placeholder="Elena Marsh">
+      </div>
+      <div class="field">
+        <label for="toEmail">Customer email (optional)</label>
+        <input type="email" id="toEmail" placeholder="elena@example.com">
+      </div>
+      <div class="field">
+        <label for="toAddress">Customer address (optional)</label>
+        <textarea id="toAddress" rows="2" placeholder="Street, city, postal code"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span> Details</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="docNumber">Receipt number</label>
+          <input type="text" id="docNumber" placeholder="RCP-2026-0118">
+        </div>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency"></select>
+        </div>
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="paidDate">Date paid</label>
+          <input type="date" id="paidDate">
+        </div>
+        <div class="field">
+          <label for="method">Payment method</label>
+          <select id="method">
+            <option value="Cash">Cash</option>
+            <option value="Credit card">Credit card</option>
+            <option value="Debit card">Debit card</option>
+            <option value="Bank transfer">Bank transfer</option>
+            <option value="Check">Check</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Mobile payment">Mobile payment</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="refNumber">Reference (optional)</label>
+        <input type="text" id="refNumber" placeholder="Transaction ID, check number or order number">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span> Items paid for</h3>
+      <div class="items-head" aria-hidden="true">
+        <span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span>
+      </div>
+      <div id="itemsBody"></div>
+      <button class="btn small add-item" id="addItem" type="button">+ Add line</button>
+      <p class="hint">Not itemised? Enter one line with the total and Qty 1.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span> Discount &amp; tax</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="discountType">Discount</label>
+          <select id="discountType">
+            <option value="none">None</option>
+            <option value="percent">Percent (%)</option>
+            <option value="fixed">Fixed amount</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="discountValue">Value</label>
+          <input type="number" id="discountValue" step="0.01" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="row two">
+        <div class="field">
+          <label for="taxLabel">Tax label</label>
+          <input type="text" id="taxLabel" placeholder="VAT / GST / Sales tax">
+        </div>
+        <div class="field">
+          <label for="taxRate">Tax rate (%)</label>
+          <input type="number" id="taxRate" step="0.01" min="0" placeholder="0">
+        </div>
+      </div>
+      <p class="hint">Tax is added on top of the discounted subtotal. Leave both at 0 if you do not charge tax.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">7</span> Payment</h3>
+      <div class="row two">
+        <div class="field">
+          <label for="amountReceived">Amount received</label>
+          <input type="number" id="amountReceived" step="0.01" min="0" placeholder="Leave blank for the full total">
+        </div>
+        <div class="field">
+          <label for="cashTendered">Cash tendered (optional)</label>
+          <input type="number" id="cashTendered" step="0.01" min="0" placeholder="0">
+        </div>
+      </div>
+      <p class="hint">Leave amount received blank when the customer paid the full total. Cash tendered works out the change due.</p>
+      <div class="check-line">
+        <input type="checkbox" id="paidStamp">
+        <label for="paidStamp">Show the PAID stamp</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">8</span> Notes &amp; signature</h3>
+      <div class="field">
+        <label for="notes">Note to customer</label>
+        <textarea id="notes" rows="2" placeholder="Thank you for your order."></textarea>
+      </div>
+      <div class="field">
+        <label for="signName">Received by (typed signature)</label>
+        <input type="text" id="signName" placeholder="June Park">
+      </div>
+      <div class="check-line" style="margin-top:2px">
+        <input type="checkbox" id="customerSign">
+        <label for="customerSign">Add a customer signature line</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">9</span> Accent colour</h3>
+      <div class="themes" role="group" aria-label="Accent colour">
+        <button class="swatch" type="button" data-theme="teal" style="background:#0f766e" aria-label="Teal" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-theme="ink" style="background:#0f172a" aria-label="Ink" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme="indigo" style="background:#4338ca" aria-label="Indigo" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme="crimson" style="background:#b91c1c" aria-label="Crimson" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme="amber" style="background:#b45309" aria-label="Amber" aria-pressed="false"></button>
+      </div>
+      <p class="hint">Saved automatically in this browser. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <!-- ================= PREVIEW ================= -->
+  <section class="preview-wrap" aria-label="Preview">
+    <div class="preview-toolbar no-print">
+      <span class="pill" id="sizePill">A4, 210 × 297 mm</span>
+      <span class="saved" id="savedTag">Saved</span>
+      <span>Print → “Save as PDF”</span>
+    </div>
+
+    <div class="paper-scroll">
+      <article class="paper" id="paper" aria-label="Receipt preview"></article>
+    </div>
+
+    <aside class="upsell no-print" aria-label="Freelancer Client and Invoice OS">
+      <div class="kicker">The full kit, $14 with LAUNCH40</div>
+      <h4>Freelancer Client &amp; Invoice OS</h4>
+      <p>Pricing formulas, scope and contract clauses, six payment-reminder emails and the offline cash-flow tracker. <span class="price">$14</span> <span style="text-decoration:line-through;color:#99f6e4">$19</span> one-time with launch code <strong>LAUNCH40</strong> at checkout.</p>
+      <a class="cta" href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &mdash; $14 &rarr;</a>
+      <a class="alt" href="/contractdesk/">Need the contract or scope of work first? Open ContractDesk</a>
+      <div class="fine">Instant download: 21-page guide, invoice tracker CSV, cash-flow dashboard. 30-day refund.</div>
+    </aside>
+  </section>
+</main>
+
+<!-- ================= CONTENT (SEO) ================= -->
+<section class="content">
+  <h1 style="font-size:26px;margin-top:10px">Free receipt generator for small businesses and freelancers</h1>
+  <p>Make a clean payment receipt in under a minute. Add what was paid for, set tax and discount, pick the payment method, and print or save a PDF that works on A4 paper or an 80 mm register slip. No account, no email, no watermark. Everything is calculated and stored in your own browser, so your customer details never reach a server.</p>
+
+  <div class="callout">
+    <strong>How it works:</strong> fill the panel on the left, watch the receipt update on the right, press <em>Print / Save PDF</em> and choose “Save as PDF” in the print dialog. Your business details are remembered the next time you open this page.
+  </div>
+
+  <h2>What a proper receipt needs</h2>
+  <ul>
+    <li><strong>A receipt number</strong> — sequential and never reused, for example RCP-2026-0118. It links the receipt to the sale in your records.</li>
+    <li><strong>Date paid</strong> — the day the money actually arrived, not the day the work was delivered.</li>
+    <li><strong>Your business name and details</strong> — plus a tax ID if you are registered.</li>
+    <li><strong>Who paid</strong> — the customer name, and their email or address if they need it for expenses.</li>
+    <li><strong>What was paid for</strong> — each item or service with quantity and price. A single line with the total is fine for one-off payments.</li>
+    <li><strong>Payment method and reference</strong> — cash, card, bank transfer, check or mobile payment, with the transaction number when there is one.</li>
+    <li><strong>Tax, discount and the amount received</strong> — and any balance still owed if the customer paid part of the bill.</li>
+    <li><strong>A note and signature</strong> — a thank-you line, return terms, and the name of the person who took the payment.</li>
+  </ul>
+
+  <h2>Receipt vs invoice: which one do you send?</h2>
+  <table>
+    <thead><tr><th>Document</th><th>When you send it</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Quote or estimate</td><td>Before work starts</td><td>Locks scope and price for a set period</td></tr>
+      <tr><td>Invoice</td><td>On delivery or per milestone</td><td>Asks the client to pay; it is a request for money</td></tr>
+      <tr><td>Receipt</td><td>After the payment clears</td><td>Proves money was received; the customer's record for expenses and returns</td></tr>
+    </tbody>
+  </table>
+  <p>If you still need to ask for the money, use the <a href="/invoicedesk/">free invoice generator</a> instead. Once the payment lands, come back and issue the receipt so both sides have a matching record.</p>
+
+  <h2>Full page or 80 mm slip?</h2>
+  <p>The full-page layout is the one to email or file. It lists every item and fits an A4 sheet or a letter sheet at print time. The 80 mm slip is the narrow register-tape format for a counter or market stall: monospace type, dashed dividers, totals stacked at the bottom. You can switch between the two at any time without retyping anything.</p>
+
+  <h2>When a receipt matters most</h2>
+  <ul>
+    <li><strong>Cash and card sales</strong> at a shop, stall or studio where the customer wants proof of purchase.</li>
+    <li><strong>Service work</strong> such as repairs, cleaning or design jobs, where the customer needs a paid record for their own books.</li>
+    <li><strong>Rent and deposits</strong>, where the payer asks for a written record of each monthly payment.</li>
+    <li><strong>Part payments</strong>, when a deposit has cleared but the balance has not. Enter the amount received and the receipt shows the balance still due.</li>
+    <li><strong>Donations</strong> to a club, school or community group, with the amount and date on paper.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Is this receipt generator really free?</summary><p>Yes. Every feature on this page is free and unlimited: items, tax, discount, payment method, PAID stamp, the 80 mm slip layout, logo, signature and PDF export. There is no account and no watermark on the document.</p></details>
+  <details class="faq"><summary>Where is my data stored?</summary><p>Only in your browser's local storage on this device. Nothing is sent to a server, which is why the tool also works offline and why we can keep it free.</p></details>
+  <details class="faq"><summary>How is cash change worked out?</summary><p>Choose Cash as the payment method and type the amount the customer handed over in “Cash tendered”. The receipt shows the change due. Leave it blank if the customer paid the exact amount.</p></details>
+  <details class="faq"><summary>Can the customer owe a balance on a receipt?</summary><p>Yes. Type the amount actually received and leave it below the total. The receipt shows “Amount received” and “Balance due” on separate lines.</p></details>
+  <details class="faq"><summary>How do I print the 80 mm slip?</summary><p>Switch Style to “80 mm thermal slip”, press Print and pick your receipt printer. On a normal printer it still prints as a narrow receipt on A4 or letter paper.</p></details>
+  <details class="faq"><summary>Can I number receipts automatically?</summary><p>The receipt number is editable. “New receipt” increases the trailing number by one so you can keep a clean sequence, and you can always overwrite it.</p></details>
+
+  <h2>More free documents from Threads Media</h2>
+  <div class="more-links">
+    <a href="/invoicedesk/"><strong>InvoiceDesk</strong><span>Free invoice and quote generator for freelancers.</span></a>
+    <a href="/contractdesk/"><strong>ContractDesk</strong><span>Free freelance contract and statement of work generator.</span></a>
+    <a href="/solostack/"><strong>SoloStack</strong><span>Software comparisons with current fee numbers.</span></a>
+  </div>
+</section>
+
+<!-- ================= RECOMMENDED TOOLS (affiliate) ================= -->
+<section class="content" id="tools">
+  <h2>Recommended tools for small businesses</h2>
+  <p>This page covers the receipt itself. These three cover the bookkeeping that should match it, the contracts around a project, and getting paid from another country. Each one has a free tier or a free trial, so you can test it before you pay for anything.</p>
+
+  <div class="tools">
+    <div class="tool">
+      <div class="best">Accounting</div>
+      <h3>FreshBooks <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Bookkeeping, expense capture and tax-ready reports for service businesses. The step up from a spreadsheet once you have regular customers and deductions to track.</p>
+      <a class="tool-link" data-aff="freshbooks" href="https://www.freshbooks.com/" target="_blank" rel="noopener">Visit FreshBooks &rarr;</a>
+    </div>
+    <div class="tool">
+      <div class="best">Contracts &amp; proposals</div>
+      <h3>Bonsai <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Proposals, contracts, e-signatures and invoices in one place, for projects that start with a scope and a signature.</p>
+      <a class="tool-link" data-aff="bonsai" href="https://www.hellobonsai.com/" target="_blank" rel="noopener">Visit Bonsai &rarr;</a>
+    </div>
+    <div class="tool">
+      <div class="best">Cross-border payments</div>
+      <h3>Wise <span class="aff-badge" hidden>Affiliate</span></h3>
+      <p>Multi-currency accounts and transfers at the mid-market rate, with a local account number in the currency your customer pays in.</p>
+      <a class="tool-link" data-aff="wise" href="https://wise.com/" target="_blank" rel="noopener">Visit Wise &rarr;</a>
+    </div>
+  </div>
+
+  <p class="disclosure">Some links on this page are affiliate links: if you open an account through one, this site may earn a commission at no extra cost to you. A tool is listed here because it answers a problem this page describes, not because of the payout, and affiliate links are labelled as such. Check each provider's current pricing on its own site.</p>
+</section>
+
+<footer class="site-foot">
+  <div class="inner">
+    <div>© <span id="year">2026</span> ReceiptDesk. Free receipt maker.</div>
+    <div>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="/invoicedesk/">InvoiceDesk</a>
+      <a href="/contractdesk/">ContractDesk</a>
+      <a href="https://sellermargin.substack.com" target="_blank" rel="noopener">Newsletter</a>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="max-width:820px;margin:20px auto;padding:0 22px">This receipt generator needs JavaScript. Enable it, or use the print-friendly version of any receipt you have already created.</p>
+</noscript>
+
+<style id="pageSize"></style>
+
+<script>
+(function () {
+  /* ===== AFFILIATE LINKS: paste the issued tracking URLs here, nothing else changes ===== */
+  var AFF = {
+    freshbooks: "",
+    bonsai: "",
+    wise: ""
+  };
+  var links = document.querySelectorAll('#tools .tool-link');
+  for (var i = 0; i < links.length; i++) {
+    var key = links[i].getAttribute('data-aff');
+    if (AFF[key]) {
+      links[i].href = AFF[key];
+      links[i].setAttribute('rel', 'sponsored noopener');
+      var badge = links[i].closest('.tool').querySelector('.aff-badge');
+      if (badge) badge.hidden = false;
+    }
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===================== CALC CORE (pure functions) ===================== */
+  var r2 = function (n) { var v = Number(n); return Math.round((v + Number.EPSILON) * 100) / 100; };
+  var toNum = function (v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
+
+  function computeTotals(items, discountType, discountValue, taxRate, receivedRaw, cashRaw) {
+    var list = items || [];
+    var subtotal = 0;
+    for (var i = 0; i < list.length; i++) {
+      subtotal += r2(toNum(list[i].qty) * toNum(list[i].rate));
+    }
+    subtotal = r2(subtotal);
+
+    var disc = 0;
+    if (discountType === 'percent') {
+      var pct = Math.min(Math.max(toNum(discountValue), 0), 100);
+      disc = r2(subtotal * pct / 100);
+    } else if (discountType === 'fixed') {
+      disc = r2(Math.min(Math.max(toNum(discountValue), 0), subtotal));
+    }
+
+    var taxable = r2(subtotal - disc);
+    var tax = r2(taxable * Math.max(toNum(taxRate), 0) / 100);
+    var total = r2(taxable + tax);
+
+    var received = (String(receivedRaw == null ? '' : receivedRaw).trim() === '')
+      ? total
+      : r2(Math.max(toNum(receivedRaw), 0));
+    var balance = r2(Math.max(total - received, 0));
+    var tendered = r2(Math.max(toNum(cashRaw), 0));
+    var change = tendered > 0 ? r2(Math.max(tendered - total, 0)) : 0;
+
+    return { subtotal: subtotal, discount: disc, taxable: taxable, tax: tax, total: total, received: received, balance: balance, tendered: tendered, change: change };
+  }
+  /* ===================== END CALC CORE ===================== */
+
+  /* ===================== helpers ===================== */
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function nl(s) { return String(s == null ? '' : s).replace(/\r\n/g, '\n').replace(/\r/g, '\n'); }
+
+  function money(n, code) {
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: 'currency', currency: code || 'USD', currencyDisplay: 'narrowSymbol'
+      }).format(Number(n) || 0);
+    } catch (e) {
+      return (code || 'USD') + ' ' + (Number(n) || 0).toFixed(2);
+    }
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length !== 3) return String(iso);
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return String(iso);
+    try {
+      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) {
+      return [p[1], p[2], p[0]].join('/');
+    }
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  var CURRENCIES = ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'NZD', 'JPY', 'KRW', 'CNY', 'HKD', 'SGD', 'TWD',
+    'INR', 'IDR', 'MYR', 'PHP', 'THB', 'VND', 'AED', 'SAR', 'ILS', 'CHF', 'SEK', 'NOK', 'DKK',
+    'PLN', 'CZK', 'HUF', 'RON', 'UAH', 'TRY', 'BRL', 'MXN', 'ZAR', 'NGN', 'KES'];
+
+  var THEMES = { teal: '#0f766e', ink: '#0f172a', indigo: '#4338ca', crimson: '#b91c1c', amber: '#b45309' };
+
+  var RECEIPT_TYPES = ['Payment receipt', 'Sales receipt', 'Service receipt', 'Rent receipt', 'Deposit receipt', 'Donation receipt'];
+  var METHODS = ['Cash', 'Credit card', 'Debit card', 'Bank transfer', 'Check', 'PayPal', 'Mobile payment', 'Other'];
+
+  function defaults() {
+    return {
+      style: 'full',
+      type: 'Payment receipt',
+      theme: 'teal',
+      logo: '',
+      from: {
+        name: 'Juniper Row Ceramics',
+        email: 'orders@juniperrow.co',
+        phone: '+1 503 555 0177',
+        address: '418 SE Ash Street\nPortland, OR 97214, USA',
+        taxId: ''
+      },
+      to: {
+        name: 'Elena Marsh',
+        email: 'elena@marshinteriors.com',
+        address: '77 NW Couch Street\nPortland, OR 97209, USA'
+      },
+      meta: { number: 'RCP-2026-0118', date: todayISO(), currency: 'USD', method: 'Credit card', ref: 'T-8842-1206' },
+      items: [
+        { desc: 'Stoneware mug, speckled glaze', qty: 2, rate: 38 },
+        { desc: 'Small serving bowl, matte white', qty: 1, rate: 54 },
+        { desc: 'Gift wrapping', qty: 1, rate: 6 }
+      ],
+      discount: { type: 'none', value: 0 },
+      tax: { label: 'Sales tax', rate: 8 },
+      amountReceived: '',
+      cashTendered: '',
+      paidStamp: true,
+      notes: 'Thank you for your order. Returns accepted within 14 days with this receipt.',
+      signature: 'June Park',
+      customerSign: false
+    };
+  }
+
+  var STORE_KEY = 'receiptdesk.v1';
+  var state = defaults();
+  var saveTimer = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return false;
+      var base = defaults();
+      state = {
+        style: d.style === 'slip' ? 'slip' : 'full',
+        type: RECEIPT_TYPES.indexOf(d.type) >= 0 ? d.type : 'Payment receipt',
+        theme: THEMES[d.theme] ? d.theme : 'teal',
+        logo: typeof d.logo === 'string' ? d.logo : '',
+        from: Object.assign(base.from, d.from || {}),
+        to: Object.assign(base.to, d.to || {}),
+        meta: Object.assign(base.meta, d.meta || {}),
+        items: Array.isArray(d.items) && d.items.length ? d.items.map(function (it) {
+          return { desc: String(it.desc || ''), qty: it.qty, rate: it.rate };
+        }) : base.items,
+        discount: Object.assign(base.discount, d.discount || {}),
+        tax: Object.assign(base.tax, d.tax || {}),
+        amountReceived: d.amountReceived != null ? d.amountReceived : '',
+        cashTendered: d.cashTendered != null ? d.cashTendered : '',
+        paidStamp: d.paidStamp !== false,
+        notes: typeof d.notes === 'string' ? d.notes : base.notes,
+        signature: typeof d.signature === 'string' ? d.signature : base.signature,
+        customerSign: d.customerSign === true
+      };
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function save() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        var tag = $('savedTag');
+        if (tag) { tag.classList.add('show'); setTimeout(function () { tag.classList.remove('show'); }, 1200); }
+      } catch (e) { /* private mode or quota */ }
+    }, 350);
+  }
+
+  /* ===================== render: full page receipt ===================== */
+  function renderFull(t, cur) {
+    var logoHTML = state.logo ? '<img class="p-logo" src="' + esc(state.logo) + '" alt="Logo">' : '';
+    var toLines = [state.to.email, nl(state.to.address)].filter(function (x) { return String(x || '').trim(); }).join('\n');
+
+    var rows = state.items.map(function (it) {
+      var amount = r2(toNum(it.qty) * toNum(it.rate));
+      return '<tr>' +
+        '<td class="desc">' + (esc(it.desc) || '<span class="p-empty">Item description</span>') + '</td>' +
+        '<td class="num">' + esc(String(it.qty === '' || it.qty == null ? '0' : it.qty)) + '</td>' +
+        '<td class="num">' + money(toNum(it.rate), cur) + '</td>' +
+        '<td class="num">' + money(amount, cur) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    var totalsRows = '' +
+      '<tr><td>Subtotal</td><td class="val">' + money(t.subtotal, cur) + '</td></tr>' +
+      (t.discount > 0
+        ? '<tr class="disc"><td>' + (state.discount.type === 'percent' ? 'Discount (' + esc(toNum(state.discount.value)) + '%)' : 'Discount') + '</td><td class="val">−' + money(t.discount, cur) + '</td></tr>'
+        : '') +
+      (toNum(state.tax.rate) > 0
+        ? '<tr><td>' + (esc(state.tax.label) || 'Tax') + ' (' + esc(toNum(state.tax.rate)) + '%)</td><td class="val">' + money(t.tax, cur) + '</td></tr>'
+        : '') +
+      '<tr class="total"><td>Total</td><td class="val">' + money(t.total, cur) + '</td></tr>' +
+      '<tr class="paid"><td>Amount received</td><td class="val">' + money(t.received, cur) + '</td></tr>' +
+      (t.balance > 0 ? '<tr class="balance"><td>Balance due</td><td class="val">' + money(t.balance, cur) + '</td></tr>' : '') +
+      (t.tendered > 0 ? '<tr class="sub"><td>Cash tendered</td><td class="val">' + money(t.tendered, cur) + '</td></tr>' : '') +
+      (t.tendered > 0 ? '<tr class="sub"><td>Change due</td><td class="val">' + money(t.change, cur) + '</td></tr>' : '');
+
+    var payLabel = String(state.meta.method || '').trim() || 'Payment';
+    var refBlock = String(state.meta.ref || '').trim()
+      ? '<div class="p-label" style="margin-top:3mm">Reference</div><div>' + esc(state.meta.ref) + '</div>'
+      : '';
+    var notesBlock = String(state.notes || '').trim()
+      ? '<div class="p-pay"><div class="p-label">Note</div><div class="p-lines">' + esc(nl(state.notes)) + '</div></div>'
+      : '';
+    var stampHTML = (state.paidStamp && t.balance === 0)
+      ? '<div class="p-stamp">PAID</div>'
+      : '';
+
+    var signBlocks = '';
+    if (String(state.signature || '').trim()) {
+      signBlocks += '<div class="p-sign-inner"><div class="p-sign-name">' + esc(state.signature) + '</div><div class="p-sign-cap">Received by</div></div>';
+    }
+    if (state.customerSign) {
+      signBlocks += '<div class="p-sign-inner"><div class="p-sign-blank"></div><div class="p-sign-cap">Customer signature</div></div>';
+    }
+    var signHTML = signBlocks ? '<div class="p-sign-row">' + signBlocks + '</div>' : '';
+
+    return '' +
+      '<div class="p-head">' +
+        '<div class="p-who">' + logoHTML +
+          '<div class="p-biz-name">' + (esc(state.from.name) || 'Your business') + '</div>' +
+          '<div class="p-biz-lines">' + esc([state.from.email, state.from.phone].filter(function (x) { return String(x || '').trim(); }).join(', ')) +
+            (String(state.from.address || '').trim() ? '<br>' + esc(nl(state.from.address)) : '') +
+            (String(state.from.taxId || '').trim() ? '<br>' + esc(state.from.taxId) : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="p-doc">' +
+          '<div class="p-doc-title">' + esc(state.type) + '</div>' +
+          '<div class="p-doc-num">No. ' + (esc(state.meta.number) || '—') + '</div>' +
+          stampHTML +
+        '</div>' +
+      '</div>' +
+      '<hr class="p-rule">' +
+      '<div class="p-grid3">' +
+        '<div>' +
+          '<div class="p-label">Received from</div>' +
+          '<div class="p-strong">' + (esc(state.to.name) || 'Customer name') + '</div>' +
+          '<div class="p-lines">' + esc(toLines) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="p-label">Date paid</div><div>' + (fmtDate(state.meta.date) || '—') + '</div>' +
+          '<div class="p-label" style="margin-top:3mm">Paid via</div><div>' + esc(payLabel) + '</div>' +
+          refBlock +
+        '</div>' +
+        '<div class="p-amount-box">' +
+          '<div class="p-label">' + (t.balance > 0 ? 'Amount received' : 'Paid in full') + '</div>' +
+          '<div class="p-amount">' + money(t.received, cur) + '</div>' +
+          '<div class="p-amount-sub">' + esc(cur) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<table class="p-items">' +
+        '<thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>' +
+      '<div class="p-bottom">' +
+        '<div>' + notesBlock + '</div>' +
+        '<div class="p-totals"><table>' + totalsRows + '</table></div>' +
+      '</div>' +
+      signHTML +
+      '<div class="p-foot"><span>' + (esc(state.from.name) || '') + (String(state.meta.number || '').trim() ? ', ' + esc(state.meta.number) : '') + '</span><span>Made with ReceiptDesk</span></div>';
+  }
+
+  /* ===================== render: 80 mm thermal slip ===================== */
+  function renderSlip(t, cur) {
+    var logoHTML = state.logo ? '<img class="s-logo" src="' + esc(state.logo) + '" alt="">' : '';
+    var contact = [state.from.phone, state.from.email].filter(function (x) { return String(x || '').trim(); }).join(' / ');
+
+    var itemRows = state.items.map(function (it) {
+      var amount = r2(toNum(it.qty) * toNum(it.rate));
+      var desc = esc(nl(it.desc) || 'Item');
+      return '<div class="s-item">' +
+        '<div class="s-item-desc">' + desc + '</div>' +
+        '<div class="s-item-line"><span>' + esc(String(it.qty === '' || it.qty == null ? '0' : it.qty)) + ' x ' + money(toNum(it.rate), cur) + '</span><span>' + money(amount, cur) + '</span></div>' +
+        '</div>';
+    }).join('');
+
+    var totals = '' +
+      '<div class="s-row"><span>SUBTOTAL</span><span>' + money(t.subtotal, cur) + '</span></div>' +
+      (t.discount > 0 ? '<div class="s-row"><span>' + (state.discount.type === 'percent' ? 'DISCOUNT ' + esc(toNum(state.discount.value)) + '%' : 'DISCOUNT') + '</span><span>-' + money(t.discount, cur) + '</span></div>' : '') +
+      (toNum(state.tax.rate) > 0 ? '<div class="s-row"><span>' + esc(String(state.tax.label || 'TAX').toUpperCase()) + ' ' + esc(toNum(state.tax.rate)) + '%</span><span>' + money(t.tax, cur) + '</span></div>' : '') +
+      '<div class="s-row s-total"><span>TOTAL</span><span>' + money(t.total, cur) + '</span></div>' +
+      '<div class="s-row s-total"><span>PAID</span><span>' + money(t.received, cur) + '</span></div>' +
+      (t.balance > 0 ? '<div class="s-row"><span>BALANCE DUE</span><span>' + money(t.balance, cur) + '</span></div>' : '') +
+      (t.tendered > 0 ? '<div class="s-row"><span>CASH</span><span>' + money(t.tendered, cur) + '</span></div>' : '') +
+      (t.tendered > 0 ? '<div class="s-row"><span>CHANGE</span><span>' + money(t.change, cur) + '</span></div>' : '');
+
+    var stampHTML = (state.paidStamp && t.balance === 0) ? '<div class="s-paids">*** PAID ***</div>' : '';
+    var notesHTML = String(state.notes || '').trim() ? '<div class="s-thanks">' + esc(nl(state.notes)) + '</div>' : '';
+    var refLine = String(state.meta.ref || '').trim() ? '<div class="s-row"><span>Ref</span><span>' + esc(state.meta.ref) + '</span></div>' : '';
+
+    return '' +
+      '<div class="s-head">' + logoHTML +
+        '<div class="s-biz">' + (esc(state.from.name) || 'Your business') + '</div>' +
+        (String(state.from.address || '').trim() ? '<div class="s-sub">' + esc(nl(state.from.address)) + '</div>' : '') +
+        (contact ? '<div class="s-sub">' + esc(contact) + '</div>' : '') +
+      '</div>' +
+      '<div class="s-rule"></div>' +
+      '<div class="s-row"><span>' + esc(String(state.type).toUpperCase()) + '</span><span>' + esc(state.meta.number || '—') + '</span></div>' +
+      '<div class="s-row"><span>Date</span><span>' + (fmtDate(state.meta.date) || '—') + '</span></div>' +
+      '<div class="s-row"><span>Paid via</span><span>' + esc(state.meta.method || '') + '</span></div>' +
+      refLine +
+      (String(state.to.name || '').trim() ? '<div class="s-row"><span>From</span><span>' + esc(state.to.name) + '</span></div>' : '') +
+      '<div class="s-rule"></div>' +
+      itemRows +
+      '<div class="s-rule"></div>' +
+      totals +
+      stampHTML +
+      notesHTML +
+      '<div class="s-foot">' + (String(state.signature || '').trim() ? 'Served by ' + esc(state.signature) + '<br>' : '') + 'Made with ReceiptDesk</div>';
+  }
+
+  function renderPaper() {
+    var t = computeTotals(state.items, state.discount.type, state.discount.value, state.tax.rate, state.amountReceived, state.cashTendered);
+    var cur = state.meta.currency || 'USD';
+    var paper = $('paper');
+    if (!paper) return;
+    var slip = state.style === 'slip';
+    paper.className = 'paper' + (slip ? ' slip' : '');
+    paper.innerHTML = slip ? renderSlip(t, cur) : renderFull(t, cur);
+
+    var sizeStyle = $('pageSize');
+    if (sizeStyle) sizeStyle.textContent = slip ? '@page{size:80mm auto;margin:0}' : '@page{size:A4;margin:0}';
+    var pill = $('sizePill');
+    if (pill) pill.textContent = slip ? '80 mm thermal slip' : 'A4, 210 × 297 mm';
+  }
+
+  /* ===================== render: editor <-> state ===================== */
+  function fillEditor() {
+    $('receiptType').value = state.type;
+    $('fromName').value = state.from.name || '';
+    $('fromEmail').value = state.from.email || '';
+    $('fromPhone').value = state.from.phone || '';
+    $('fromAddress').value = state.from.address || '';
+    $('fromTax').value = state.from.taxId || '';
+    $('toName').value = state.to.name || '';
+    $('toEmail').value = state.to.email || '';
+    $('toAddress').value = state.to.address || '';
+
+    $('docNumber').value = state.meta.number || '';
+    $('paidDate').value = state.meta.date || '';
+    $('method').value = METHODS.indexOf(state.meta.method) >= 0 ? state.meta.method : 'Credit card';
+    $('refNumber').value = state.meta.ref || '';
+
+    $('discountType').value = state.discount.type || 'none';
+    $('discountValue').value = state.discount.value === '' ? '' : state.discount.value;
+    $('taxLabel').value = state.tax.label || '';
+    $('taxRate').value = state.tax.rate === '' ? '' : state.tax.rate;
+    $('amountReceived').value = state.amountReceived === '' || state.amountReceived == null ? '' : state.amountReceived;
+    $('cashTendered').value = state.cashTendered === '' || state.cashTendered == null ? '' : state.cashTendered;
+    $('paidStamp').checked = !!state.paidStamp;
+    $('notes').value = state.notes || '';
+    $('signName').value = state.signature || '';
+    $('customerSign').checked = !!state.customerSign;
+
+    document.querySelectorAll('.seg-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.style === state.style);
+    });
+    document.querySelectorAll('.swatch').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme));
+    });
+    applyTheme();
+    renderLogoHint();
+    renderItems();
+  }
+
+  function renderItems() {
+    var body = $('itemsBody');
+    if (!body) return;
+    body.innerHTML = state.items.map(function (it, i) {
+      return '<div class="item-row" data-i="' + i + '">' +
+        '<div class="desc-cell"><input type="text" data-field="desc" aria-label="Item ' + (i + 1) + ' description" value="' + esc(it.desc) + '" placeholder="What was paid for?"></div>' +
+        '<div><input type="number" data-field="qty" aria-label="Item ' + (i + 1) + ' quantity" step="any" min="0" value="' + esc(it.qty === '' ? '' : it.qty) + '"></div>' +
+        '<div><input type="number" data-field="rate" aria-label="Item ' + (i + 1) + ' rate" step="any" min="0" value="' + esc(it.rate === '' ? '' : it.rate) + '" placeholder="0"></div>' +
+        '<div class="amount-cell"><div class="item-amount" data-amount>' + money(r2(toNum(it.qty) * toNum(it.rate)), state.meta.currency) + '</div></div>' +
+        '<button class="icon-btn" type="button" data-remove aria-label="Remove item ' + (i + 1) + '">×</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function updateRowAmounts() {
+    var rows = document.querySelectorAll('.item-row');
+    rows.forEach(function (row) {
+      var qty = toNum(row.querySelector('[data-field="qty"]').value);
+      var rate = toNum(row.querySelector('[data-field="rate"]').value);
+      var el = row.querySelector('[data-amount]');
+      if (el) el.textContent = money(r2(qty * rate), state.meta.currency);
+    });
+  }
+
+  function renderLogoHint() {
+    var hint = $('logoHint');
+    if (hint) hint.style.display = state.logo ? 'block' : 'none';
+  }
+
+  function applyTheme() {
+    var c = THEMES[state.theme] || THEMES.teal;
+    document.documentElement.style.setProperty('--paper-accent', c);
+  }
+
+  function collect() {
+    state.type = $('receiptType').value;
+    state.from.name = $('fromName').value;
+    state.from.email = $('fromEmail').value;
+    state.from.phone = $('fromPhone').value;
+    state.from.address = $('fromAddress').value;
+    state.from.taxId = $('fromTax').value;
+    state.to.name = $('toName').value;
+    state.to.email = $('toEmail').value;
+    state.to.address = $('toAddress').value;
+
+    state.meta.number = $('docNumber').value;
+    state.meta.date = $('paidDate').value;
+    state.meta.method = $('method').value;
+    state.meta.ref = $('refNumber').value;
+    state.meta.currency = $('currency').value || 'USD';
+
+    state.discount.type = $('discountType').value;
+    state.discount.value = $('discountValue').value;
+    state.tax.label = $('taxLabel').value;
+    state.tax.rate = $('taxRate').value;
+    state.amountReceived = $('amountReceived').value;
+    state.cashTendered = $('cashTendered').value;
+    state.paidStamp = $('paidStamp').checked;
+    state.notes = $('notes').value;
+    state.signature = $('signName').value;
+    state.customerSign = $('customerSign').checked;
+
+    var rows = document.querySelectorAll('.item-row');
+    var items = [];
+    rows.forEach(function (row) {
+      items.push({
+        desc: row.querySelector('[data-field="desc"]').value,
+        qty: row.querySelector('[data-field="qty"]').value,
+        rate: row.querySelector('[data-field="rate"]').value
+      });
+    });
+    if (items.length) state.items = items;
+  }
+
+  function refresh() {
+    collect();
+    renderPaper();
+    updateRowAmounts();
+    save();
+  }
+
+  function initCurrency() {
+    var sel = $('currency');
+    sel.innerHTML = CURRENCIES.map(function (c) {
+      return '<option value="' + c + '">' + c + '</option>';
+    }).join('');
+    sel.value = CURRENCIES.indexOf(state.meta.currency) >= 0 ? state.meta.currency : 'USD';
+  }
+
+  /* ===================== events ===================== */
+  function bind() {
+    document.querySelectorAll('.seg-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.style = btn.dataset.style;
+        document.querySelectorAll('.seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderPaper();
+        save();
+      });
+    });
+
+    document.querySelectorAll('.swatch').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.theme = btn.dataset.theme;
+        document.querySelectorAll('.swatch').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        applyTheme();
+        save();
+      });
+    });
+
+    var editor = document.querySelector('.editor');
+    editor.addEventListener('input', function (e) {
+      if (e.target.matches('#logoInput')) return;
+      refresh();
+    });
+    editor.addEventListener('change', function (e) {
+      if (e.target.matches('#logoInput')) return;
+      refresh();
+    });
+
+    $('addItem').addEventListener('click', function () {
+      collect();
+      state.items.push({ desc: '', qty: 1, rate: '' });
+      renderItems();
+      renderPaper();
+      save();
+      var rows = document.querySelectorAll('.item-row');
+      var last = rows[rows.length - 1];
+      if (last) last.querySelector('[data-field="desc"]').focus();
+    });
+
+    $('itemsBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-remove]');
+      if (!btn) return;
+      var row = btn.closest('.item-row');
+      var idx = Number(row.dataset.i);
+      collect();
+      state.items.splice(idx, 1);
+      if (!state.items.length) state.items.push({ desc: '', qty: 1, rate: '' });
+      renderItems();
+      renderPaper();
+      save();
+    });
+
+    $('btnPrint').addEventListener('click', function () {
+      collect();
+      renderPaper();
+      setTimeout(function () { window.print(); }, 60);
+    });
+
+    $('btnNew').addEventListener('click', function () {
+      if (!window.confirm('Start a new, empty receipt? The current one will be cleared from this browser.')) return;
+      collect();
+      var next = nextNumber(state.meta.number);
+      state.to = { name: '', email: '', address: '' };
+      state.meta = { number: next, date: todayISO(), currency: state.meta.currency || 'USD', method: 'Cash', ref: '' };
+      state.items = [{ desc: '', qty: 1, rate: '' }];
+      state.discount = { type: 'none', value: '' };
+      state.tax = { label: 'Tax', rate: '' };
+      state.amountReceived = '';
+      state.cashTendered = '';
+      state.paidStamp = true;
+      state.notes = '';
+      state.signature = state.from.name || '';
+      state.customerSign = false;
+      fillEditor();
+      renderPaper();
+      save();
+      document.body.classList.add('view-edit');
+    });
+
+    $('btnSample').addEventListener('click', function () {
+      if (!window.confirm('Load the sample receipt? This replaces what is on screen.')) return;
+      state = defaults();
+      fillEditor();
+      renderPaper();
+      save();
+    });
+
+    $('logoInput').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { window.alert('Please choose an image file (PNG, JPG or SVG).'); return; }
+      readLogo(file);
+    });
+
+    $('logoRemove').addEventListener('click', function () {
+      state.logo = '';
+      $('logoInput').value = '';
+      renderLogoHint();
+      renderPaper();
+      save();
+    });
+
+    var tabEdit = $('tabEdit'), tabPreview = $('tabPreview');
+    tabEdit.addEventListener('click', function () {
+      document.body.classList.add('view-edit');
+      document.body.classList.remove('view-preview');
+      tabEdit.classList.add('active'); tabPreview.classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    tabPreview.addEventListener('click', function () {
+      document.body.classList.add('view-preview');
+      document.body.classList.remove('view-edit');
+      tabPreview.classList.add('active'); tabEdit.classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') {
+        collect();
+        renderPaper();
+      }
+    });
+  }
+
+  function nextNumber(current) {
+    var s = String(current || '');
+    var m = s.match(/(\d+)(\D*)$/);
+    if (!m) return 'RCP-' + new Date().getFullYear() + '-0001';
+    var digits = m[1];
+    var nextVal = String(Number(digits) + 1).padStart(digits.length, '0');
+    return s.slice(0, m.index) + nextVal + m[2];
+  }
+
+  function readLogo(file) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 720, maxH = 260;
+        var w = img.width, h = img.height;
+        var scale = Math.min(maxW / w, maxH / h, 1);
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        try {
+          state.logo = canvas.toDataURL('image/png');
+        } catch (err) {
+          state.logo = String(ev.target.result || '');
+        }
+        renderLogoHint();
+        renderPaper();
+        save();
+      };
+      img.onerror = function () {
+        state.logo = String(ev.target.result || '');
+        renderLogoHint();
+        renderPaper();
+        save();
+      };
+      img.src = String(ev.target.result || '');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ===================== boot ===================== */
+  try { load(); } catch (e) { state = defaults(); }
+
+  initCurrency();
+  fillEditor();
+  renderPaper();
+  bind();
+  $('year').textContent = String(new Date().getFullYear());
+
+  window.ReceiptDesk = { computeTotals: computeTotals, money: money, r2: r2 };
+}());
+</script>
+</body>
+</html>
