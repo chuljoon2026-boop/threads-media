@@ -277,6 +277,16 @@ details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padd
 details.faq summary{cursor:pointer;font-weight:600;font-size:14px}
 details.faq p{margin:9px 0 0;font-size:13.5px}
 
+/* ============ payment reminder ============ */
+.reminder-top{margin-top:8px}
+.reminder-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;box-shadow:var(--shadow)}
+.reminder-card .row{grid-template-columns:1.3fr .6fr .7fr}
+.reminder-card .field{margin-bottom:12px}
+.reminder-card textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.5}
+.reminder-card input[readonly]{background:#f8fafc;color:var(--ink)}
+.reminder-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}
+.reminder-actions .hint{margin-top:0}
+@media (max-width:760px){.reminder-card .row{grid-template-columns:1fr}}
 /* ============ footer ============ */
 .site-foot{
   margin-top:44px;border-top:1px solid var(--line);background:#fff;
@@ -403,7 +413,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
 
 <div class="kit-bar no-print">
   <span><strong>Invoice sent?</strong> The Client &amp; Invoice OS kit has the pricing sheet, contract clauses and the payment-reminder emails that get it paid &mdash; <strong>$14 with code LAUNCH40</strong> ($19 after).</span>
-  <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &rarr;</a>
+  <a href="#reminder">Late payment? Write the reminder &darr;</a> <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">Get the kit &rarr;</a>
 </div>
 
 <!-- ADSENSE SLOT 1 — leaderboard above the tool.
@@ -641,6 +651,53 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   </section>
 </main>
 
+<!-- ================= PAYMENT REMINDER (free, no-print) ================= -->
+<section class="content no-print" id="reminder" aria-labelledby="reminderTitle">
+  <h2 id="reminderTitle">Late payment? Write the reminder from this invoice</h2>
+  <p>A short reminder three days after the due date collects more invoices than a stern letter at day thirty. This box uses the invoice above and writes the email for you: invoice number, the balance still owed, the due date and how many days have passed. Pick the stage, change the days or the late fee rate, then copy the email into your mail app. Nothing is sent from this page.</p>
+  <div class="reminder-card">
+    <div class="row reminder-top">
+      <div class="field">
+        <label for="remStage">Which reminder</label>
+        <select id="remStage">
+          <option value="3">Day 3: friendly check-in</option>
+          <option value="14">Day 14: overdue reminder</option>
+          <option value="30">Day 30: final notice before pausing work</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="remDays">Days late</label>
+        <input id="remDays" type="number" min="1" step="1" value="3" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="remRate">Late fee, % / month</label>
+        <input id="remRate" type="number" min="0" step="0.1" value="1.5" inputmode="decimal">
+      </div>
+    </div>
+    <div class="field">
+      <label for="remSubject">Subject line</label>
+      <input id="remSubject" type="text" readonly>
+    </div>
+    <div class="field">
+      <label for="remBody">Email</label>
+      <textarea id="remBody" rows="12" readonly></textarea>
+    </div>
+    <div class="reminder-actions">
+      <button class="btn primary" id="remCopy" type="button">Copy email</button>
+      <span class="hint" id="remStatus" role="status"></span>
+    </div>
+    <p class="hint">The amount is the balance still owed on this invoice. Edit the invoice on this page and the reminder follows. The late fee line is a template only, not legal advice.</p>
+  </div>
+
+  <h2>What to do when a client pays late</h2>
+  <ul>
+    <li><strong>Day 1 to 3:</strong> assume the invoice is in an approval queue. Ask when it is scheduled to go out and offer to resend the bank details.</li>
+    <li><strong>Day 14:</strong> put the number in the subject line and mention the late fee from your terms. Ask for a payment date today.</li>
+    <li><strong>Day 30:</strong> pause the work and say so in one short paragraph. Keep the tone flat and factual.</li>
+    <li><strong>Every time:</strong> write the invoice number, the amount and the due date in the first two lines, and reply in the same email thread as the invoice.</li>
+  </ul>
+</section>
+
 <!-- ================= CONTENT (SEO + AdSense compliance) ================= -->
 <section class="content">
   <h1 style="font-size:26px;margin-top:10px">Free invoice generator for freelancers and small businesses</h1>
@@ -689,6 +746,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   <details class="faq"><summary>How do I save the invoice as a PDF?</summary><p>Press “Print / Save PDF”, then choose “Save as PDF” as the destination. On mobile, use the browser’s share or print menu. The layout is already set to A4.</p></details>
   <details class="faq"><summary>Can I number invoices automatically?</summary><p>The number field is editable. “New invoice” increases the trailing number by one so you can keep a clean sequence, and you can always overwrite it.</p></details>
   <details class="faq"><summary>Does it work without internet?</summary><p>Yes, once the page has loaded. Everything runs in JavaScript on your device.</p></details>
+  <details class="faq"><summary>What should I do if a client pays late?</summary><p>Use the reminder box on this page. It writes a short email from the invoice: a friendly check-in at day 3, an overdue reminder at day 14 with the late fee from your terms, and a final notice at day 30. Copy the email and send it in the same thread as the invoice.</p></details>
 
   <h2>Built by InvoiceDesk</h2>
   <p>We build small, fast tools for people who work for themselves. The full system behind this page — pricing sheets, scope templates, payment reminder emails and a cash-flow tracker — is the Freelancer Client &amp; Invoice OS kit — <a href="https://chuljoon.gumroad.com/l/invoice-os" target="_blank" rel="noopener">get it here for $19</a> (launch code LAUNCH40 takes $5 off).</p>
@@ -1205,10 +1263,64 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
     if (items.length) state.items = items;
   }
 
+  /* ===================== payment reminder ===================== */
+  function reminderValues() {
+    var t = computeTotals(state.items, state.discount.type, state.discount.value, state.tax.rate, state.paid);
+    var amount = t.balance > 0 ? t.balance : t.total;
+    var client = String(state.to.contact || state.to.name || '').trim();
+    var first = client ? client.split(/\s+/)[0] : 'there';
+    var your = String(state.signature || state.from.name || '').trim() || '[Your name]';
+    var number = String(state.meta.number || '').trim() || '[INV-0001]';
+    var due = fmtDate(state.meta.due) || '[due date]';
+    var stageEl = $('remStage'), daysEl = $('remDays'), rateEl = $('remRate');
+    var stage = stageEl ? stageEl.value : '3';
+    var days = parseInt(daysEl && daysEl.value, 10);
+    if (!isFinite(days) || days < 1) days = parseInt(stage, 10) || 1;
+    var rate = parseFloat(rateEl && rateEl.value);
+    if (!isFinite(rate) || rate < 0) rate = 0;
+    return { amount: money(amount, state.meta.currency), first: first, your: your, number: number, due: due, stage: stage, days: days, rate: rate };
+  }
+
+  function buildReminder() {
+    var v = reminderValues();
+    var subject, body;
+    if (v.stage === '14') {
+      subject = 'Overdue invoice ' + v.number + ': ' + v.amount;
+      body = 'Hi ' + v.first + ',\n\n' +
+        'Invoice ' + v.number + ' for ' + v.amount + ' is now ' + v.days + ' days past due.' +
+        (v.rate > 0 ? ' Under the terms we agreed, late payments carry ' + v.rate + '% interest per month, which started on ' + v.due + '.' : '') + '\n\n' +
+        'Please confirm the payment date today, or tell me who in accounts needs the invoice resent.\n\n' + v.your;
+    } else if (v.stage === '30') {
+      subject = 'Final notice: invoice ' + v.number + ', ' + v.days + ' days overdue';
+      body = 'Hi ' + v.first + ',\n\n' +
+        'Invoice ' + v.number + ' for ' + v.amount + ' is ' + v.days + ' days overdue. Work is paused until the balance is cleared, as set out in our agreement.\n\n' +
+        'If payment is not confirmed within 7 days, I will hand the account to collections and the outstanding balance will include the late fees to date.\n\n' + v.your;
+    } else {
+      subject = 'Invoice ' + v.number + ': ' + v.amount + ' was due ' + v.due;
+      body = 'Hi ' + v.first + ',\n\n' +
+        'Invoice ' + v.number + ' for ' + v.amount + ' was due on ' + v.due + '. I suspect it is sitting in an approval queue. Can you tell me when it is scheduled to go out?\n\n' +
+        'If the bank details are the problem, I can resend them or send a payment link.\n\n' + v.your;
+    }
+    var sub = $('remSubject'), bod = $('remBody');
+    if (sub) sub.value = subject;
+    if (bod) bod.value = body;
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function updateReminder() { buildReminder(); }
+
   function refresh() {
     collect();
     renderPaper();
     updateRowAmounts();
+    updateReminder();
     save();
   }
 
@@ -1352,6 +1464,24 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    var remStage = $('remStage'), remDays = $('remDays'), remRate = $('remRate'), remCopy = $('remCopy');
+    if (remStage) remStage.addEventListener('change', function () {
+      if (remDays) remDays.value = remStage.value;
+      buildReminder();
+    });
+    if (remDays) remDays.addEventListener('input', buildReminder);
+    if (remRate) remRate.addEventListener('input', buildReminder);
+    if (remCopy) remCopy.addEventListener('click', function () {
+      var text = ($('remSubject') ? $('remSubject').value : '') + '\n\n' + ($('remBody') ? $('remBody').value : '');
+      var status = $('remStatus');
+      var done = function () {
+        if (status) { status.textContent = 'Copied. Paste it into your email.'; setTimeout(function () { status.textContent = ''; }, 2500); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+
     window.addEventListener('keydown', function (e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') {
         collect();
@@ -1414,6 +1544,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
   initCurrency();
   fillEditor();
   renderPaper();
+  updateReminder();
   bind();
   $('year').textContent = String(new Date().getFullYear());
 
