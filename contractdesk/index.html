@@ -555,6 +555,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
         <div class="check-line"><input type="checkbox" id="clIndependent"><label for="clIndependent">Independent contractor</label></div>
         <div class="check-line"><input type="checkbox" id="clKillFee"><label for="clKillFee">Termination &amp; kill fee</label></div>
         <div class="check-line"><input type="checkbox" id="clLiability"><label for="clLiability">Liability cap</label></div>
+        <div class="check-line"><input type="checkbox" id="clSingleContact"><label for="clSingleContact">Single point of contact</label></div>
       </div>
       <div class="field" style="margin-top:10px" id="killWrap">
         <label for="killFeePct">Kill fee (% of total fee)</label>
@@ -834,7 +835,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
       extraFee: 95,
       fees: { total: 8500, depositPct: 50, balanceNote: 'on final delivery', termsDays: 14, lateFeePct: 1.5 },
       reviewDays: 5,
-      clauses: { ip: true, portfolio: true, confidentiality: true, independent: true, killFee: true, killFeePct: 20, noticeDays: 7, liability: false },
+      clauses: { ip: true, portfolio: true, confidentiality: true, independent: true, killFee: true, killFeePct: 20, noticeDays: 7, liability: false, singleContact: true },
       signature: 'Alex Rivera'
     };
   }
@@ -923,6 +924,10 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
       ? '<p>Each deliverable includes <span class="c-strong">' + rounds + ' round' + (rounds === 1 ? '' : 's') + ' of revisions</span>. One round means one set of consolidated written comments sent by the Client. Corrections that fix a defect in the delivered work are not counted as a round.</p>'
       : '<p>No revision rounds are included. Any change to a deliverable is handled as a change order under the clause below.</p>';
 
+    var contactText = cl.singleContact
+      ? '<p>The Client designates <span class="c-strong">one point of contact</span> who sends all feedback as one consolidated written list. If several people send separate notes, the extra work counts as an additional revision round. If two instructions conflict, the Contractor follows the latest written instruction from that contact, and any resulting change to a deliverable is handled as a change order.</p>'
+      : '';
+
     /* ---- out of scope list ---- */
     var oosLines = nl(state.outOfScope || '').split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 0; });
     var oosList = oosLines.length
@@ -971,7 +976,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
 
       /* 5. Review and acceptance */
       var review = '<p>The Client may review each deliverable for <span class="c-strong">' + reviewDays + ' business days</span> after it is sent and must return one consolidated set of comments in writing. A deliverable is accepted when the Client approves it in writing, or when the review period ends without comments. Work that does not match the agreed description is corrected and resubmitted, and the Client gets another ' + reviewDays + ' business days to review the corrected version.</p>';
-      sec('Review and acceptance', review);
+      sec('Review and acceptance', review + contactText);
 
       /* 6. IP + portfolio */
       if (cl.ip || cl.portfolio) {
@@ -1026,7 +1031,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
         (endDate ? ' and final handoff is planned for <span class="c-strong">' + endDate + '</span>' : '') +
         '. The dates assume the Client provides materials, access and feedback within ' + reviewDays + ' business days. When the Client is late with feedback or materials, the remaining dates move by the same number of days.</p>');
       sec('Fees and payment', feeBlock);
-      sec('Review and acceptance', '<p>The Client may review each deliverable for <span class="c-strong">' + reviewDays + ' business days</span> after it is sent and must return one consolidated set of comments in writing. A deliverable is accepted when the Client approves it in writing, or when the review period ends without comments. Work that does not match the agreed description is corrected and resubmitted, and the Client gets another ' + reviewDays + ' business days to review the corrected version.</p>');
+      sec('Review and acceptance', '<p>The Client may review each deliverable for <span class="c-strong">' + reviewDays + ' business days</span> after it is sent and must return one consolidated set of comments in writing. A deliverable is accepted when the Client approves it in writing, or when the review period ends without comments. Work that does not match the agreed description is corrected and resubmitted, and the Client gets another ' + reviewDays + ' business days to review the corrected version.</p>' + contactText);
     }
 
     var secHTML = secs.map(function (s, i) {
@@ -1122,6 +1127,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
     $('clIndependent').checked = !!state.clauses.independent;
     $('clKillFee').checked = !!state.clauses.killFee;
     $('clLiability').checked = !!state.clauses.liability;
+    $('clSingleContact').checked = !!state.clauses.singleContact;
 
     $('signName').value = state.signature || '';
 
@@ -1201,6 +1207,7 @@ details.faq p{margin:9px 0 0;font-size:13.5px}
     state.clauses.independent = $('clIndependent').checked;
     state.clauses.killFee = $('clKillFee').checked;
     state.clauses.liability = $('clLiability').checked;
+    state.clauses.singleContact = $('clSingleContact').checked;
     state.signature = $('signName').value;
 
     var rows = document.querySelectorAll('.deliv-row');
