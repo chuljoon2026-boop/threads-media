@@ -7,9 +7,12 @@
 
   var LICENSE_STORAGE_KEY = 'smc.license';
   var GRACE_DAYS = 14;
-  var PRO_URL = 'https://chuljoon.gumroad.com/l/sellermargin-companion';
-  var WEB_URL = 'https://threads-media-chuljoon2026.vercel.app/sellermargin/';
-  var PRIVACY_URL = 'https://threads-media-chuljoon2026.vercel.app/sellermargin-companion/privacy.html';
+  var PRO_URL = 'https://chuljoon.gumroad.com/l/sellermargin-companion?utm_source=sellermargin_companion&utm_medium=extension';
+  function proUrl(campaign) {
+    return PRO_URL + (campaign ? '&utm_campaign=' + encodeURIComponent(campaign) : '');
+  }
+  var WEB_URL = 'https://chuljoon2026-boop.github.io/threads-media/sellermargin/';
+  var PRIVACY_URL = 'https://chuljoon2026-boop.github.io/threads-media/sellermargin-companion/privacy.html';
   var PRODUCT_ID = 'XN9pa_I6wOJxP4b9QBQNvg==';
 
   function nowMs() {
@@ -78,6 +81,7 @@
   var api = {
     LICENSE_STORAGE_KEY: LICENSE_STORAGE_KEY,
     PRO_URL: PRO_URL,
+    proUrl: proUrl,
     WEB_URL: WEB_URL,
     PRIVACY_URL: PRIVACY_URL,
     PRODUCT_ID: PRODUCT_ID,
